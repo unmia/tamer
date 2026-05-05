@@ -1,0 +1,284 @@
+<div class="parallax-scroll-section">
+  <div class="parallax-image-container">
+    {% if section.settings.background_image %}
+      <img
+        src="{{ section.settings.background_image | image_url: width: 3840 }}"
+        alt="{{ section.settings.background_image.alt | escape }}"
+        width="100%"
+        height="auto"
+        loading="lazy"
+        class="parallax-image"
+      >
+    {% endif %}
+    <div class="parallax-content-wrapper">
+      <div class="parallax-content">
+        <div class="parallax-item" data-speed="{{ section.settings.speed | default: 3 }}">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'header' %}
+                <h2 class="parallax-text">{{ block.settings.header }}</h2>
+              {% when 'text' %}
+                <p class="parallax-text-paragraph">{{ block.settings.text }}</p>
+              {% when 'button' %}
+                <a href="{{ block.settings.button_link }}" class="parallax-button">{{ block.settings.button_text }}</a>
+            {% endcase %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .parallax-scroll-section {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .parallax-image-container {
+    position: relative;
+    width: 100%;
+  }
+
+  .parallax-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .parallax-content-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  .parallax-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .parallax-item {
+    width: 100%;
+    text-align: center;
+  }
+
+  .parallax-text {
+    color: {{ section.settings.text_color }};
+    text-align: center;
+    margin: 0;
+    font-size: {{ section.settings.heading_font_size | default: 36 }}px;
+    line-height: 1.2;
+  }
+
+  .parallax-text-paragraph {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 600px;
+    text-align: center;
+    margin: 0 auto;
+    color: {{ section.settings.text_color }};
+  }
+
+  .parallax-button {
+    display: inline-block;
+    padding: 10px 28px;
+    background-color: #ffd276;
+    color: #000000;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+  }
+
+  .parallax-button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+
+  @media screen and (max-width: 1200px) {
+    .parallax-text {
+      font-size: 30px;
+    }
+
+    .parallax-text-paragraph {
+      font-size: 12px;
+    }
+  }
+
+  @media screen and (max-width: 990px) {
+    .parallax-text {
+      font-size: 26px;
+    }
+
+    .parallax-text-paragraph {
+      font-size: 11px;
+    }
+
+    .parallax-button {
+      padding: 8px 24px;
+      font-size: 11px;
+    }
+
+    .parallax-content-wrapper {
+       top: 55%;
+     }
+  }
+
+  @media screen and (max-width: 750px) {
+    .parallax-text {
+      font-size: 20px;
+    }
+
+    .parallax-text-paragraph {
+      font-size: 10px;
+    }
+
+    .parallax-button {
+      padding: 6px 20px;
+      font-size: 10px;
+    }
+
+    .parallax-content {
+      gap: 12px;
+    }
+
+    .parallax-content-wrapper {
+       top: 50%;
+     }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const parallaxItems = document.querySelectorAll('.parallax-item');
+    const imageContainer = document.querySelector('.parallax-image-container');
+    let ticking = false;
+
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      const containerRect = imageContainer.getBoundingClientRect();
+      const containerTop = containerRect.top + scrollY;
+      const relativeScroll = scrollY - containerTop;
+
+      parallaxItems.forEach(function (item) {
+        const speedValue = parseFloat(item.dataset.speed) || 3;
+        const speed = 1 + speedValue / 10;
+        const yPos = relativeScroll * (speed - 1);
+        item.style.transform = 'translateY(' + yPos + 'px)';
+      });
+
+      ticking = false;
+    }
+
+    function requestTick() {
+      if (!ticking) {
+        window.requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', requestTick);
+    updateParallax();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "视差滚动背景文字",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "tag": "section",
+  "class": "parallax-scroll-section-wrapper",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "背景图片"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "文字颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "标题字体大小",
+      "min": 18,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "视差滚动速度",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "name": "标题",
+      "settings": [
+        {
+          "type": "text",
+          "id": "header",
+          "label": "标题文字"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "文字",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "文字内容"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "按钮",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "按钮文字"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "按钮链接"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "视差滚动背景文字",
+      "category": "自定义开发",
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

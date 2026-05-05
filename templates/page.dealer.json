@@ -1,0 +1,1052 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "text_nALn3N": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h2>Dealers</h2>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_nALn3N"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "1_dealers_page_jVTkYP": {
+      "type": "1-dealers-page",
+      "blocks": {
+        "dealer_group_tGVnMM": {
+          "type": "dealer-group",
+          "name": "Dealer专用群组",
+          "settings": {
+            "two_columns": false,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 25,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "dealer_left_tag_B7QjfD": {
+              "type": "dealer-left-tag",
+              "name": "Dealer左边tag",
+              "settings": {
+                "title-one": "ARTICLE CATEGORIES",
+                "content-one": "<p>Company News<br/>Feature Stories<br/>Gallery<br/>Motorsports<br/>Products<br/>SEMA<br/>Spotlight</p>",
+                "title-two": "TAMER RESOURCES",
+                "content-two": "<p>Dealers<br/>Product Search<br/>Trade-In Program<br/>Test Fitment Program<br/>Affiliate Program</p>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "dealer_left_tag_B7QjfD"
+          ]
+        },
+        "dealer_group_xMqRip": {
+          "type": "dealer-group",
+          "name": "Dealer专用群组",
+          "settings": {
+            "two_columns": false,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "dealer_right_icon_header_banner_X7aXnB": {
+              "type": "dealer-right-icon-header-banner",
+              "name": "Dealer右边图标标题banner",
+              "settings": {
+                "icon": "shopify://shop_images/house.png",
+                "content": "How To Become A Dealer",
+                "heading_tag": "h3",
+                "font_weight": "normal",
+                "text_align": "left",
+                "font_size": 20,
+                "font_size_tablet": 14,
+                "font_size_mobile": 12
+              },
+              "blocks": {}
+            },
+            "dealer_right_accordion_44XT8b": {
+              "type": "dealer-right-accordion",
+              "name": "Dealer右边手风琴组件",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "enable_double_column": false,
+                "type_preset": "h6",
+                "title_font_weight": "normal",
+                "title_text_align": "left",
+                "title_font_size": 16,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "accordion_row_PW84aY": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Qualifications",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_jkXLcc": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<ul><li>Conduct business from a commercial location</li><li>Have a fully-functional website</li><li>Complete Seibon Dealer Application</li><li>Provide photocopy of current business license and/or sales tax permit</li><li>Provide photocopy of business card or company letter head</li><li>Provide photocopy of advertising or telephone directory listing (US dealers only)</li><li>Provide photocopy of voided company check (US dealers only)</li></ul>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_jkXLcc"
+                  ]
+                }
+              },
+              "block_order": [
+                "accordion_row_PW84aY"
+              ]
+            },
+            "dealer_right_icon_header_banner_FExgCm": {
+              "type": "dealer-right-icon-header-banner",
+              "name": "Dealer右边图标标题banner",
+              "settings": {
+                "icon": "shopify://shop_images/Notes.png",
+                "content": "Seibon Carbon Dealer Policies",
+                "heading_tag": "p",
+                "font_weight": "normal",
+                "text_align": "left",
+                "font_size": 16,
+                "font_size_tablet": 14,
+                "font_size_mobile": 12
+              },
+              "blocks": {}
+            },
+            "dealer_right_accordion_GYMiEx": {
+              "type": "dealer-right-accordion",
+              "name": "Dealer右边手风琴组件",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "enable_double_column": false,
+                "type_preset": "h6",
+                "title_font_weight": "normal",
+                "title_text_align": "left",
+                "title_font_size": 16,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "accordion_row_abiwH8": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Discount & Buy In",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_qjqYgb": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Because Seibon does not require buy in, dealer discounts are based on purchase volume. More purchases qualify the dealer for deeper discounts. If the dealer does not make any purchases within any 12-month period, this dealer will be considered inactive, and Seibon will close the account. Purchase frequency will also affect dealers’ discounts. If a dealer achieves a certain discount level, but ceases to make any purchases for a period of time, Seibon has the right to adjust the discounts. All prices and discounts are subject to change without notice.<br/><br/></p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_qjqYgb"
+                  ]
+                },
+                "accordion_row_YPbNek": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Retail Customer Referral",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_kC9Hzf": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Seibon engages in limited retailing. Oftentimes, Seibon will refer potential customers to dealers based on location or specialty for a particular vehicle application. Seibon will only assist dealers in sales-related matters, which means Seibon will not answer sales-related inquiries from end users directly. Dealers bear the responsibility to handle all customer service-related issues, including, but are not limited to, obtaining tracking numbers, handling freight damage claims, claiming defects/warranties, and obtaining authorization for returns/exchanges. Dealers should not refer end-users to Seibon directly. Such end-users will be referred back to the dealer.</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_kC9Hzf"
+                  ]
+                },
+                "accordion_row_if4eNU": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "M.A.P",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_JjEB8b": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>To promote fair competition and to reduce price-wars between Seibon dealers, all distributors are required to abide by Seibon’s Minimum Advertising Price policy, which is to advertise no more than 10% off MSRP to retail customers in any form. The advertising forms include, but are not limited to, dealers’ company website, online forums, catalogs, and other online marketplaces. Dealers found in violation of this policy will be immediately terminated.</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_JjEB8b"
+                  ]
+                },
+                "accordion_row_g8ng7k": {
+                  "type": "_accordion-row",
+                  "name": "t:names.accordion_row",
+                  "settings": {
+                    "heading": "International Sales",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_Ah8pfq": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>A specific pricing structure has been constructed for each country where Seibon has established master distributors (listed at top of this page). To help maintain stability of the dealer networks in these countries, US dealers are advised to not advertise into these countries.</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_Ah8pfq"
+                  ]
+                },
+                "accordion_row_xhYdLc": {
+                  "type": "_accordion-row",
+                  "name": "t:names.accordion_row",
+                  "settings": {
+                    "heading": "Drop Ships",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_VNEFRA": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Drop ship services are available free of charge.</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_VNEFRA"
+                  ]
+                },
+                "accordion_row_XpUfrz": {
+                  "type": "_accordion-row",
+                  "name": "t:names.accordion_row",
+                  "settings": {
+                    "heading": "Method of Payment",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_eVeKht": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Prepaid: For U.S. dealers, acceptable methods are Credit Card, Certified Check, Money Order, or Company Check (with prior approval). For international dealers (including Canada), only wire transfers are accepted.</p>",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_eVeKht"
+                  ]
+                },
+                "accordion_row_Gegb8i": {
+                  "type": "_accordion-row",
+                  "name": "t:names.accordion_row",
+                  "settings": {
+                    "heading": "Returned Checks",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_WbXWYc": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>If a check is returned for any reason, a $25.00 USD service charge will be applied, and company check will not be accepted on any future purchases. An additional 2% service charge per month will be added to outstanding balances on all returned checks.</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_WbXWYc"
+                  ]
+                },
+                "accordion_row_biT8jf": {
+                  "type": "_accordion-row",
+                  "name": "t:names.accordion_row",
+                  "settings": {
+                    "heading": "Freight",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_WBPbp3": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Prices do not include freight charges. All merchandise will be shipped by the fastest, most economical method available. If dealers wish to use their own trucking company, there will be a $20.00 USD inspection/packaging fee for the first item, and $10.00 USD for each additional item. At dealer’s request (and own risk), products can be shipped the way they are with no inspection and no additional packaging to waive the packing fees. For pallet shipments, a $40.00 USD packing fee will be applied per pallet for up to two pallets. Additional pallets will be waived of any packing fees.</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_WBPbp3"
+                  ]
+                },
+                "accordion_row_wy6U3A": {
+                  "type": "_accordion-row",
+                  "name": "t:names.accordion_row",
+                  "settings": {
+                    "heading": "Back Orders",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_6eTrXm": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Seibon will ship all back orders as soon as the items become available. Dealer wishing to have back ordered items canceled must call or email to make arrangements, although most back orders are considered special orders, and special order terms and conditions apply.</p>",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_6eTrXm"
+                  ]
+                },
+                "accordion_row_EaJ3Tn": {
+                  "type": "_accordion-row",
+                  "name": "t:names.accordion_row",
+                  "settings": {
+                    "heading": "Termination",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_n4VLGM": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Seibon reserves the right to terminate any account at its own discretion.</p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_n4VLGM"
+                  ]
+                }
+              },
+              "block_order": [
+                "accordion_row_abiwH8",
+                "accordion_row_YPbNek",
+                "accordion_row_if4eNU",
+                "accordion_row_g8ng7k",
+                "accordion_row_xhYdLc",
+                "accordion_row_XpUfrz",
+                "accordion_row_Gegb8i",
+                "accordion_row_biT8jf",
+                "accordion_row_wy6U3A",
+                "accordion_row_EaJ3Tn"
+              ]
+            },
+            "dealer_right_icon_header_banner_Hxb9m4": {
+              "type": "dealer-right-icon-header-banner",
+              "name": "Dealer右边图标标题banner",
+              "settings": {
+                "icon": "shopify://shop_images/Distributor.png",
+                "content": "International Master Distributors",
+                "heading_tag": "p",
+                "font_weight": "normal",
+                "text_align": "left",
+                "font_size": 16,
+                "font_size_tablet": 14,
+                "font_size_mobile": 12
+              },
+              "blocks": {}
+            },
+            "text_kbjXg4": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>Seibon currently has master distributors in the following regions below. If you are in one of the regions below, feel free to contact our Master Distributors directly.</p>",
+                "width": "fit-content",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "dealer_right_accordion_HVGi4K": {
+              "type": "dealer-right-accordion",
+              "name": "Dealer右边手风琴组件",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "enable_double_column": true,
+                "type_preset": "h6",
+                "title_font_weight": "normal",
+                "title_text_align": "left",
+                "title_font_size": 18,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "accordion_row_mnxkzK": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Australia and New Zealand",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_jyCPQq": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p><strong>Maximum Motorsport</strong>Unit 3/22 Kewdale Road<br/>Kewdale, WA 6105<br/>Australia<br/>Phone: 08 9458 1444<br/>Fax: 08 9356 1944<br/>Web:<a href=\"https://www.maximummotorsport.com.au/\" target=\"_blank\">www.maximummotorsport.com.au </a>Email:<a href=\"mailto:seiboncarbon@maximummotorsport.com.au\">seiboncarbon@maximummotorsport.com.au</a></p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_jyCPQq"
+                  ]
+                },
+                "accordion_row_kXNGGx": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Taiwan",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_TkWeQ4": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p><strong>加菲國際有限公司</strong></p><p>桃園縣龜山鄉楓樹村16鄰公華坑25之30號<br/>Taoyuan<br/>Taiwan<br/>Tel: +886 3 3498981<br/>Email:<a href=\"mailto:seibon.tw@gmail.com\">seibon.tw@gmail.com </a></p><p>Web:<a href=\"http://www.cat-go.com/\" target=\"_blank\">www.cat-go.com</a></p>",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_TkWeQ4"
+                  ]
+                },
+                "accordion_row_AKxL8p": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "China",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_e4zXDL": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p><strong>Zero Racing</strong></p><p>Room 708, Wukuang Building, Chunfeng Road<br/>Luohu District, Shenzhen, China 518000<br/>Tel: 0755-82221633<br/>Email:<a href=\"mailto:terri@zeroracing.net\">terri@zeroracing.net</a></p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_e4zXDL"
+                  ]
+                },
+                "accordion_row_7dkGFf": {
+                  "type": "_accordion-row",
+                  "name": "t:names.accordion_row",
+                  "settings": {
+                    "heading": "Unite Kindom",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_i3whwg": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p><strong>Amber Performance</strong></p><p>Unit 10 Stadium Estate<br/>Cradock Road<br/>Luton<br/>Bedfordshire<br/>LU4 0JF<br/>Phone: 44-1582-664735<br/>Web:<a href=\"http://seiboncarbon.co.uk/\" target=\"_blank\">www.seiboncarbon.co.uk </a>Email:<a href=\"mailto:sales@seiboncarbon-uk.com\">sales@seiboncarbon-uk.com</a></p>",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_i3whwg"
+                  ]
+                },
+                "accordion_row_fPPJhR": {
+                  "type": "_accordion-row",
+                  "name": "t:names.accordion_row",
+                  "settings": {
+                    "heading": "Japan",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_Y776EA": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p><strong>RAYS Co., Ltd.</strong></p><p>2-4-7 Nagata Nishi,<br/>Higashi Osaka, Osaka 577-0016<br/>Phone: +81-(0)6-6787-1110<br/>Fax: +81-(0)6-6787-0200<br/>Email:seibon-jp@rayswheels.co.jp<br/>Web:<a href=\"http://www.rayswheels.co.jp/\" target=\"_blank\">www.rayswheels.co.jp</a></p><p>メール返信はお時間が掛かる事がございますのでご了承ください。<br/><br/></p>",
+                        "width": "100%",
+                        "max_width": "none",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "color": "var(--color-foreground)",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_Y776EA"
+                  ]
+                }
+              },
+              "block_order": [
+                "accordion_row_mnxkzK",
+                "accordion_row_kXNGGx",
+                "accordion_row_AKxL8p",
+                "accordion_row_7dkGFf",
+                "accordion_row_fPPJhR"
+              ]
+            },
+            "text_4AMkYy": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>If there are no Master Distributors in your region:<br/><em>Use the contact form below and apply to become an International Master Distributor</em></p>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": true,
+                "background_color": "#caefff66",
+                "corner_radius": 0,
+                "padding-block-start": 10,
+                "padding-block-end": 10,
+                "padding-inline-start": 50,
+                "padding-inline-end": 50
+              },
+              "blocks": {}
+            },
+            "contact_form_eiRPQi": {
+              "type": "contact-form",
+              "name": "t:names.contact_form",
+              "settings": {
+                "width": "custom",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "padding-block-start": 50,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "submit-button": {
+                  "type": "contact-form-submit-button",
+                  "static": true,
+                  "settings": {
+                    "label": "提交",
+                    "style_class": "button",
+                    "width": "fit-content",
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            }
+          },
+          "block_order": [
+            "dealer_right_icon_header_banner_X7aXnB",
+            "dealer_right_accordion_44XT8b",
+            "dealer_right_icon_header_banner_FExgCm",
+            "dealer_right_accordion_GYMiEx",
+            "dealer_right_icon_header_banner_Hxb9m4",
+            "text_kbjXg4",
+            "dealer_right_accordion_HVGi4K",
+            "text_4AMkYy",
+            "contact_form_eiRPQi"
+          ]
+        }
+      },
+      "block_order": [
+        "dealer_group_tGVnMM",
+        "dealer_group_xMqRip"
+      ],
+      "name": "Dealer模块",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "flex-start",
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 20,
+        "color_scheme": "",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1_dealers_page_jVTkYP"
+  ]
+}

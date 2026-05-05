@@ -1,0 +1,1284 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 20
+      }
+    },
+    "1_dealers_page_EY9T3y": {
+      "type": "1-dealers-page",
+      "blocks": {
+        "dealer_group_AkmEBA": {
+          "type": "dealer-group",
+          "name": "Dealer专用群组",
+          "settings": {
+            "two_columns": false,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 20,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "dealer_left_tag_dRdiNW": {
+              "type": "dealer-left-tag",
+              "name": "Dealer左边tag",
+              "settings": {
+                "title-one": "ARTICLE CATEGORIES",
+                "content-one": "<p>Company News<br/>Feature Stories<br/>Gallery<br/>Motorsports<br/>Products<br/>SEMA<br/>Spotlight</p>",
+                "title-two": "SEIBON RESOURCES",
+                "content-two": "<p>Dealers<br/>Product Search<br/>Trade-In Program<br/>Test Fitment Program<br/>Affiliate Program</p>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "dealer_left_tag_dRdiNW"
+          ]
+        },
+        "dealer_group_VPqTaa": {
+          "type": "dealer-group",
+          "name": "Dealer专用群组",
+          "settings": {
+            "two_columns": true,
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_CzqjBp": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "dealer_right_icon_header_banner_hk9k4L": {
+                  "type": "dealer-right-icon-header-banner",
+                  "name": "Dealer右边图标标题窄横幅",
+                  "settings": {
+                    "icon": "shopify://shop_images/ask.png",
+                    "content": "requently Asked Questions",
+                    "heading_tag": "p",
+                    "font_weight": "normal",
+                    "text_align": "left",
+                    "font_size": 16,
+                    "font_size_tablet": 14,
+                    "font_size_mobile": 12
+                  },
+                  "blocks": {}
+                },
+                "dealer_right_accordion_PGG8qY": {
+                  "type": "dealer-right-accordion",
+                  "name": "Dealer右边手风琴组件",
+                  "settings": {
+                    "icon": "plus",
+                    "dividers": true,
+                    "enable_double_column": false,
+                    "type_preset": "h6",
+                    "title_font_weight": "normal",
+                    "title_text_align": "left",
+                    "title_font_size": 16,
+                    "inherit_color_scheme": true,
+                    "color_scheme": "",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {
+                    "accordion_row_zaL7Vt": {
+                      "type": "_accordion-row",
+                      "settings": {
+                        "heading": "What is “grade A“ carbon?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_fhbMj4": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>There is no official standard to grade carbon fiber products. Because of the way carbon fiber products are made, there can be a quiet big difference on the quality among different brands. As a result, manufacturers started to call their products “Grade A” to stress their quality. But it’s just a commonly used term for advertising.</p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_fhbMj4"
+                      ]
+                    },
+                    "accordion_row_c3MB8p": {
+                      "type": "_accordion-row",
+                      "settings": {
+                        "heading": "Are your products made with 100% carbon fiber?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_xzCwzb": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>The “carbon fiber” material is just a piece of cloth. You can’t make any shape out of it without some kind of support. We use fiberglass backing to construct the skeleton.</p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_xzCwzb"
+                      ]
+                    },
+                    "accordion_row_aRqgh9": {
+                      "type": "_accordion-row",
+                      "settings": {
+                        "heading": "How to judge the quality of carbon fiber products in general?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_MzaFM6": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>When comparing carbon fiber products, the 2 most important questions to ask are:</p><ol><li>Is the product made with one-piece carbon sheet, or multiple sheets put together?</li><li>Is the carbon sheet wrapped around the skeleton, or is it integrated into the mold?</li></ol><p>All of our products are made using one-piece carbon sheet, so you do not see broken lines and patterns. Most of our products have high gloss finish. All of our carbon sheets are built into the mold, so they do not break and split like the ones where carbon is only wrapped around the skeleton.</p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_MzaFM6"
+                      ]
+                    },
+                    "accordion_row_CN67Q8": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "How do I maintain my product?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_8kj8KK": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>Your carbon fiber product is durable, but it still needs care and maintenance to stay looking good. More specifically, keep the products clean, minimize exposure to the sun, and wax when necessary. For carbon fiber hoods in particular, it is important that you use heat shields under the hood to avoid pre-mature aging. All Dry-Carbon products are sold RAW and consumers MUST protect the product upon receipt.</p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_8kj8KK"
+                      ]
+                    },
+                    "accordion_row_TLdrEm": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "What kind of warranty do you have?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_YP8czr": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>We have a 6-month limited clear coat warranty, and we guarantee fitment for all US-modeled vehicles, unless we specifically indicate otherwise. We test fit all parts before we make them available for sale. But customers need to understand that no after-market body parts will fit exactly like OEM. It is normal and you are expected to do minor adjustments for a good fit. With that said, we are very confident that our products are among the best fitment in the aero-styling market. Our warranty extends only to vehicles that have not had any bodywork done. As a precaution, test fit all parts before you cut/paint/drill the items.</p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_YP8czr"
+                      ]
+                    },
+                    "accordion_row_NUVxG7": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "What are the pros and cons between “dry carbon“ and “wet carbon“?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_ggBqLT": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>Dry vs. wet involves completely different processes of manufacturing. You can find extensive articles about the details on the web if you do a general search. As for pros and cons, here is a brief summary: Simply put, dry carbon is best for RACE USAGE so you get the most strength and save the most weight. The weaves and quality are more consistent, but they are generally 3 to 4 times more expensive than wet carbon. Wet carbon products are hand-laid or vacuum infused, and are more prone to small defects like wavy weaves and tiny bubbles. They do not save as much weight as their dry carbon counterparts. But on the plus side, you get an incredible combination of visual attraction, weight-reduction, and most importantly, price. Wet carbon products are the most popular and most commonly referred to as just “carbon fiber” .</p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_ggBqLT"
+                      ]
+                    },
+                    "accordion_row_cwnYYB": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "Are hood pins required?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_73MEHq": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>Yes. Although most of our hoods come with built-in latches (depending on whether or not your stock hood has built-in latches), hood pins are required for your own safety.</p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_73MEHq"
+                      ]
+                    },
+                    "accordion_row_PGNQtx": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "How do I find a dealer?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_4mKKQg": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>You can locate a dealer near you using our<a href=\"https://seiboncarbon.com/store/na-dealer-search\">Dealer Locator</a>, or you can email us or call us to get dealers in your area, or those who specialize in your vehicle’s make and model.</p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_4mKKQg"
+                      ]
+                    },
+                    "accordion_row_wAUhfL": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "Do you make custom parts for my car?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_LTegUq": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>We are able to make most parts in carbon fiber. We are interested in custom jobs in the form of special orders with a minimum quantity of 20 items. If you would like to obtain more information, you can email to <a href=\"mailto:info@seiboncarbon.com\">info@seiboncarbon.com</a>.</p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_LTegUq"
+                      ]
+                    },
+                    "accordion_row_etLLGz": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "Do you sponsor, and if so, how do I qualify?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_r9jqhG": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>Yes we do sponsorships. Due to the number of sponsorship proposals we receive, we are currently only interested in cars that have confirmed photoshoots with a major national magazine, or are members of professional race/drift teams. If you meet these requirements, email <a href=\"mailto:sponsorship@seiboncarbon.com\">sponsorship@seiboncarbon.com</a> with a written proposal, recent photos of your car, and magazine contact / the name of the team you represent. We will be happy to review your qualifications further at that time.<br/><br/></p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_r9jqhG"
+                      ]
+                    },
+                    "accordion_row_4t7mDg": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "My product was shipped to me damaged. What should I do?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_LWyr6W": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>Your product can be shipped to you from your dealer, or directly from SEIBON. We examine and double-pack every item before shipping. However, due to the sizes of most items, handling can be awkward, and sometimes trucking staff do not handle them carefully. We must count on the consignee to examine the product’s condition upon receipt. If you notated all damages on the delivery receipt (which you should), then you can file a claim with the trucking company. You can also contact your dealer to obtain supporting documents from us, if required by the trucking company.</p>",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_LWyr6W"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "accordion_row_zaL7Vt",
+                    "accordion_row_c3MB8p",
+                    "accordion_row_aRqgh9",
+                    "accordion_row_CN67Q8",
+                    "accordion_row_TLdrEm",
+                    "accordion_row_NUVxG7",
+                    "accordion_row_cwnYYB",
+                    "accordion_row_PGNQtx",
+                    "accordion_row_wAUhfL",
+                    "accordion_row_etLLGz",
+                    "accordion_row_4t7mDg"
+                  ]
+                }
+              },
+              "block_order": [
+                "dealer_right_icon_header_banner_hk9k4L",
+                "dealer_right_accordion_PGG8qY"
+              ]
+            },
+            "group_HFF3xA": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "dealer_right_icon_header_banner_dfyUip": {
+                  "type": "dealer-right-icon-header-banner",
+                  "name": "Dealer右边图标标题窄横幅",
+                  "settings": {
+                    "icon": "shopify://shop_images/list.png",
+                    "content": "Seibon Receiving Procedures",
+                    "heading_tag": "p",
+                    "font_weight": "normal",
+                    "text_align": "left",
+                    "font_size": 16,
+                    "font_size_tablet": 14,
+                    "font_size_mobile": 12
+                  },
+                  "blocks": {}
+                },
+                "video_Fwy3tT": {
+                  "type": "video",
+                  "name": "t:names.video",
+                  "settings": {
+                    "source": "url",
+                    "video_url": "https://www.youtube.com/watch?v=dBIAx4jNNFs",
+                    "video_autoplay": false,
+                    "video_loop": true,
+                    "alt": "",
+                    "custom_width": 100,
+                    "custom_width_mobile": 100,
+                    "aspect_ratio": "16/9",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "dealer_right_icon_header_banner_dfyUip",
+                "video_Fwy3tT"
+              ]
+            },
+            "group_cPCHJj": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "dealer_right_icon_header_banner_UYf8yU": {
+                  "type": "dealer-right-icon-header-banner",
+                  "name": "Dealer右边图标标题窄横幅",
+                  "settings": {
+                    "icon": "shopify://shop_images/install.png",
+                    "content": "Installation Guides",
+                    "heading_tag": "p",
+                    "font_weight": "normal",
+                    "text_align": "left",
+                    "font_size": 16,
+                    "font_size_tablet": 14,
+                    "font_size_mobile": 12
+                  },
+                  "blocks": {}
+                },
+                "dealer_right_accordion_NcibbE": {
+                  "type": "dealer-right-accordion",
+                  "name": "Dealer右边手风琴组件",
+                  "settings": {
+                    "icon": "plus",
+                    "dividers": true,
+                    "enable_double_column": false,
+                    "type_preset": "h6",
+                    "title_font_weight": "normal",
+                    "title_text_align": "left",
+                    "title_font_size": 16,
+                    "inherit_color_scheme": true,
+                    "color_scheme": "",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {
+                    "accordion_row_NJx368": {
+                      "type": "_accordion-row",
+                      "settings": {
+                        "heading": "Important: Seibon Product Information",
+                        "open_by_default": true,
+                        "icon": "ruler",
+                        "image_upload": "shopify://shop_images/pdf.png",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_nMkA67": {
+                          "type": "text",
+                          "settings": {
+                            "text": "",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_nMkA67"
+                      ]
+                    },
+                    "accordion_row_UMbMbB": {
+                      "type": "_accordion-row",
+                      "settings": {
+                        "heading": "Important: Seibon Product Information",
+                        "open_by_default": false,
+                        "icon": "ruler",
+                        "image_upload": "shopify://shop_images/pdf.png",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_KMDRY6": {
+                          "type": "text",
+                          "settings": {
+                            "text": "",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_KMDRY6"
+                      ]
+                    },
+                    "accordion_row_43giCH": {
+                      "type": "_accordion-row",
+                      "settings": {
+                        "heading": "Important: Seibon Product Information",
+                        "open_by_default": false,
+                        "icon": "ruler",
+                        "image_upload": "shopify://shop_images/pdf.png",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_XGHDxh": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>这是第三项的内容。</p>",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_XGHDxh"
+                      ]
+                    },
+                    "accordion_row_6qmYeP": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "When will I get my order?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "image_upload": "shopify://shop_images/pdf.png",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_B4Bh9N": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_B4Bh9N"
+                      ]
+                    },
+                    "accordion_row_gPiQQa": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "Important: Seibon Product Information",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "image_upload": "shopify://shop_images/pdf.png",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_aYdTcM": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_aYdTcM"
+                      ]
+                    },
+                    "accordion_row_dVJnzr": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "Important: Seibon Product Information",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "image_upload": "shopify://shop_images/pdf.png",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_qriAGG": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_qriAGG"
+                      ]
+                    },
+                    "accordion_row_HnGHTC": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "Important: Seibon Product Information",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "image_upload": "shopify://shop_images/pdf.png",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_rBqWa4": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_rBqWa4"
+                      ]
+                    },
+                    "accordion_row_iPYnnb": {
+                      "type": "_accordion-row",
+                      "name": "t:names.accordion_row",
+                      "settings": {
+                        "heading": "When will I get my order?",
+                        "open_by_default": false,
+                        "icon": "none",
+                        "image_upload": "shopify://shop_images/pdf.png",
+                        "width": 20
+                      },
+                      "blocks": {
+                        "text_WcTAfi": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left",
+                            "type_preset": "rte",
+                            "font": "var(--font-body--family)",
+                            "font_size": "1rem",
+                            "line_height": "normal",
+                            "letter_spacing": "normal",
+                            "case": "none",
+                            "wrap": "pretty",
+                            "color": "var(--color-foreground)",
+                            "background": false,
+                            "background_color": "#00000026",
+                            "corner_radius": 0,
+                            "padding-block-start": 0,
+                            "padding-block-end": 0,
+                            "padding-inline-start": 0,
+                            "padding-inline-end": 0
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_WcTAfi"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "accordion_row_NJx368",
+                    "accordion_row_UMbMbB",
+                    "accordion_row_43giCH",
+                    "accordion_row_6qmYeP",
+                    "accordion_row_gPiQQa",
+                    "accordion_row_dVJnzr",
+                    "accordion_row_HnGHTC",
+                    "accordion_row_iPYnnb"
+                  ]
+                }
+              },
+              "block_order": [
+                "dealer_right_icon_header_banner_UYf8yU",
+                "dealer_right_accordion_NcibbE"
+              ]
+            }
+          },
+          "block_order": [
+            "group_CzqjBp",
+            "group_HFF3xA",
+            "group_cPCHJj"
+          ]
+        }
+      },
+      "block_order": [
+        "dealer_group_AkmEBA",
+        "dealer_group_VPqTaa"
+      ],
+      "name": "Dealer模块",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "flex-start",
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 20,
+        "color_scheme": "",
+        "padding-block-start": 0,
+        "padding-block-end": 50,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0
+      }
+    },
+    "1_four_column_card_icon_text_grid_KYTyrK": {
+      "type": "1-four-column-card-icon-text-grid",
+      "blocks": {
+        "card_nXqdV9": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/gr-hero-1.jpg",
+            "card_title": "SPOTLIGHT SUBMISSION",
+            "card_description": "Submit Images & Get Featured",
+            "card_link": "shopify://products/product-01"
+          }
+        },
+        "card_nQYiUg": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/dealer-hero.jpg",
+            "card_title": "THE CARBON GALLERY",
+            "card_description": "See Pics From Around The World",
+            "card_link": "shopify://products/product-02"
+          }
+        },
+        "card_J9e3gd": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/support-thumb.jpg",
+            "card_title": "TEST FIT PROGRAM",
+            "card_description": "Submit Your Info To Get Products",
+            "card_link": "shopify://products/product-03"
+          }
+        },
+        "card_9ir8kU": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/home_banner.jpg",
+            "card_title": "TRADE IN PROGRAM",
+            "card_description": "Trade In Your Stock Components",
+            "card_link": "shopify://products/product-04"
+          }
+        }
+      },
+      "block_order": [
+        "card_nXqdV9",
+        "card_nQYiUg",
+        "card_J9e3gd",
+        "card_9ir8kU"
+      ],
+      "name": "四栏卡片图标文本网格",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "1_dealers_page_EY9T3y",
+    "1_four_column_card_icon_text_grid_KYTyrK"
+  ]
+}

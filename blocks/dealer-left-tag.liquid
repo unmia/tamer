@@ -1,0 +1,66 @@
+<div class="dealer-left-tag">
+  <div class="dealer-left-tag-content">
+    <h3>{{ block.settings['title-one'] }}</h3>
+    <hr>
+    <p>{{ block.settings['content-one'] }}</p>
+  </div>
+  <div class="dealer-left-tag-content">
+    <h3>{{ block.settings['title-two'] }}</h3>
+    <hr>
+    <p>{{ block.settings['content-two'] }}</p>
+  </div>
+  {% content_for 'blocks' %}
+</div>
+
+{% style %}
+  .dealer-left-tag {
+    margin-right: 30px;
+  }
+  .dealer-left-tag-content h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .dealer-left-tag-content p {
+    font-size: 1rem;
+  }
+{% endstyle %}
+{% schema %}
+{
+  "name": "Dealer左边tag",
+  "settings": [
+    {
+      "id": "title-one",
+      "label": "标题一",
+      "type": "text"
+    },
+    {
+      "id": "content-one",
+      "label": "内容一",
+      "type": "richtext"
+    },
+    {
+      "id": "title-two",
+      "label": "标题二",
+      "type": "text"
+    },
+    {
+      "id": "content-two",
+      "label": "内容二",
+      "type": "richtext"
+    }
+  ],
+  "blocks": [{ "type": "@theme" }],
+  "presets": [
+    {
+      "name": "Dealer左边tag",
+      "category": "左边",
+      "settings": {
+        "title-one": "<h3>标题一</h3>",
+        "content-one": "<p>内容一</p>",
+        "title-two": "<h3>标题二</h3>",
+        "content-two": "<p>内容二</p>"
+      }
+    }
+  ]
+}
+{% endschema %}

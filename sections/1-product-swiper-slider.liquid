@@ -1,0 +1,742 @@
+{% comment %}
+  产品轮播Section - 导航按钮在容器外部，包含产品变体选择，支持移动端触摸滑动
+{% endcomment %}
+<section class="pss-product-swiper-section">
+  <div class="pss-product-swiper-container">
+    <div class="pps-title-btn">
+      <h2 class="pss-product-swiper-title">{{ section.settings.section_title }}</h2>
+      <div class="pps-text-btn-container">
+        <div class="pps-text-container">
+          <p>{{ section.settings.section_text }}</p>
+        </div>
+        <div class="pps-btn-container">
+          <button class="pss-nav-btn pss-prev-btn" aria-label="Previous product">
+            <i class="pss-icon-arrow-left"></i>
+          </button>
+          <button class="pss-nav-btn pss-next-btn" aria-label="Next product">
+            <i class="pss-icon-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- 外层容器，用于包含轮播和外部按钮 -->
+    <div class="pss-slider-outer-container">
+      <!-- 导航按钮 - 放在轮播容器外部 -->
+
+      <div class="pss-swiper-container">
+        <div class="pss-slider-wrapper">
+          <div class="pss-products-track">
+            {% for block in section.blocks %}
+              {% if block.type == 'product' and block.settings.product %}
+                {% assign product = block.settings.product %}
+                <div class="pss-product-slide">
+                  <div class="pss-product-card">
+                    {% comment %} 产品图片 {% endcomment %}
+                    <a href="{{ product.url | within: collection }}" class="pss-product-image-container">
+                      <img
+                        src="{{ product.featured_image.src | image_url: width: 500, height: 500 }}"
+                        alt="{{ product.featured_image.alt | escape }}"
+                        class="pss-product-image"
+                        data-product-id="{{ product.id }}"
+                        width="500"
+                        height="500"
+                      >
+                    </a>
+
+                    {% comment %} 产品标题 {% endcomment %}
+                    <div class="product-card-content">
+                      <h3 class="pss-product-title">
+                        <a href="{{ product.url | within: collection }}">{{ product.title }}</a>
+                      </h3>
+                      <p class="pss-product-price">
+                        {{ product.price | money_with_currency }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pss-product-swiper-section {
+    display: block;
+    position: relative;
+    width: 100%;
+    padding: 60px 100px;
+  }
+
+  .pss-product-swiper-container {
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .pss-product-swiper-title {
+    font-weight: 400;
+    margin-bottom: 30px;
+    font-size: 3rem;
+    color: #000000;
+  }
+  .pps-btn-container {
+    margin-bottom: 30px;
+  }
+  .pss-icon-arrow-right {
+    margin-right: 8px;
+  }
+  .pss-icon-arrow-left {
+    margin-left: 8px;
+  }
+  /* 外层容器 - 相对定位，用于放置外部按钮 */
+  .pss-slider-outer-container {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .pss-product-swiper-container h2 {
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #000000;
+    margin: 0;
+    text-align: center;
+  }
+  .pss-product-swiper-title::after {
+    content: "";
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: #fcac0e;
+    margin: 0 auto;
+    margin-top: 10px;
+  }
+  .pps-text-btn-container {
+    display: flex;
+    position: relative;
+    margin: 30px 0;
+  }
+  .pss-swiper-container {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .pss-slider-wrapper {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .pss-products-track {
+    display: flex;
+    transition: transform 0.3s ease-out;
+    will-change: transform;
+  }
+
+  .pss-product-slide {
+    flex-shrink: 0;
+    width: 25%; /* 4个卡片 */
+    padding: 0 15px 0 0;
+    box-sizing: border-box;
+  }
+
+  .pss-product-card {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .product-card-content {
+    padding: 20px;
+  }
+  /* 导航按钮 - 确保箭头居中 */
+  .pss-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.2s ease;
+    padding: 0; /* 移除默认内边距 */
+  }
+
+  /* 左侧按钮 - 定位到容器左侧外部 */
+  .pss-prev-btn {
+    right: 50px; /* 相对于外层容器右侧对齐但是往左偏移在右边箭头左边 */
+  }
+
+  /* 右侧按钮 - 定位到容器右侧外部 */
+  .pss-next-btn {
+    right: 0; /* 相对于外层容器右侧对齐 */
+  }
+
+  .pss-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .pss-nav-btn:hover:not(:disabled) {
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-50%) scale(1.05);
+  }
+
+  .pss-icon-arrow-left,
+  .pss-icon-arrow-right {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    position: relative;
+  }
+
+  /* 导航按钮为">"形状并居中 */
+  .pss-icon-arrow-right::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-right: 3px solid #fcac0e;
+    border-top: 3px solid #fcac0e;
+    transform: rotate(45deg);
+    top: 50%;
+    left: 50%;
+    margin-top: -6px; /* 负的高度一半 */
+    margin-left: -3px; /* 水平微调 */
+  }
+
+  /* 左侧按钮使用相同的">"形状但旋转180度并居中 */
+  .pss-icon-arrow-left::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-right: 3px solid #fcac0e;
+    border-top: 3px solid #fcac0e;
+    transform: rotate(-135deg);
+    top: 50%;
+    left: 50%;
+    margin-top: -6px; /* 负的高度一半 */
+    margin-left: -9px; /* 水平微调 */
+  }
+
+  /* 变体选择器样式 - 新增部分 */
+  .pss-variant-selector {
+    margin-bottom: 15px;
+  }
+
+  .pss-variant-option {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 14px;
+    color: #2d3748;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232d3748' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+  }
+
+  .pss-variant-option:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .pss-variant-option:focus {
+    outline: none;
+    border-color: #008900;
+    box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.2);
+  }
+
+  /* 其他样式保持不变 */
+  .pss-discount-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-block;
+    background-color: #e53e3e;
+    color: #fff;
+    padding: 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .pss-product-image-container {
+    display: block;
+    width: 100%;
+    padding-top: 100%;
+    position: relative;
+  }
+
+  .pss-product-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-sizing: border-box;
+  }
+
+  .pss-product-title {
+    margin: 0;
+    margin-bottom: 5px;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .pss-product-title a {
+    font-size: 1rem;
+    text-align: center;
+    font-weight: 400;
+    color: #000;
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pss-product-price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000000;
+    text-align: center;
+    margin: 0;
+  }
+  .pss-add-to-cart-btn {
+    background-color: #ffd276;
+    color: #000;
+    border: none;
+    padding: 12px 20px;
+    border: 1px solid #000;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    width: 100%;
+    transition: background-color 0.2s ease;
+  }
+
+  .pss-add-to-cart-btn:disabled {
+    background-color: #a0aec0;
+    cursor: not-allowed;
+  }
+
+  .pss-add-to-cart-btn:hover:not(:disabled) {
+    background-color: #fcac0e;
+  }
+
+  /* 响应式调整 */
+  @media (max-width: 1440px) {
+    .pss-product-swiper-container {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .pss-product-slide {
+      width: 50%; /* 2个卡片 */
+    }
+  }
+
+  @media (max-width: 640px) {
+   .pss-product-swiper-container {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    padding-right: 10px;
+    padding-left: 10px;
+   }
+   .pps-text-container {
+    width: 70%;
+   }
+    /* 移动端显示1又1/3个滑块 */
+    .pss-product-slide {
+      width: 75%; /* 100% / 1.333 ≈ 75% */
+      padding: 0 5px;
+    }
+
+    /* 移动端导航按钮样式调整 */
+    .pss-nav-btn {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 移动端按钮位置调整 */
+    .pss-prev-btn {
+      right: 45px;
+    }
+
+    .pss-next-btn {
+      right: 0;
+    }
+
+    .pss-slider-outer-container {
+      padding: 0;
+    }
+
+    /* 移动端文字样式调整 */
+    .pss-product-swiper-title {
+      font-size: 1.2rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .pps-text-container p {
+      font-size: 1rem;
+      line-height: 1.4;
+      margin-bottom: 15px;
+    }
+
+    /* 调整标题和按钮容器布局，避免重叠 */
+    .pps-title-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .pps-text-btn-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .pps-btn-container {
+      align-self: flex-start;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // 获取DOM元素
+    const track = document.querySelector('.pss-products-track');
+    const slides = document.querySelectorAll('.pss-product-slide');
+    const prevBtn = document.querySelector('.pss-prev-btn');
+    const nextBtn = document.querySelector('.pss-next-btn');
+    const slideCount = slides.length;
+    const swiperContainer = document.querySelector('.pss-swiper-container');
+
+    // 触摸滑动相关变量
+    let touchStartX = 0;
+    let touchEndX = 0;
+    let isDragging = false;
+    let startX = 0;
+    let currentTranslate = 0;
+    let prevTranslate = 0;
+    let animationID = 0;
+
+    // 状态变量
+    let currentPosition = 0;
+    let slidesPerView = 4;
+
+    // 计算响应式显示数量
+    function updateSlidesPerView() {
+      if (window.innerWidth <= 640) {
+        slidesPerView = 1.333; // 移动端显示1又1/3个
+      } else if (window.innerWidth <= 1024) {
+        slidesPerView = 2;
+      } else {
+        slidesPerView = 4;
+      }
+      updateMaxPosition();
+      updateSliderPosition();
+      updateButtonStates();
+    }
+
+    // 计算单个卡片宽度
+    function getSlideWidth() {
+      return slides[0] ? slides[0].offsetWidth : 0;
+    }
+
+    // 计算最大可滑动位置
+    function updateMaxPosition() {
+      return Math.max(0, Math.ceil(slideCount - slidesPerView));
+    }
+
+    // 更新滑块位置
+    function updateSliderPosition() {
+      const slideWidth = getSlideWidth();
+      const offset = -currentPosition * slideWidth;
+      track.style.transform = `translateX(${offset}px)`;
+      currentTranslate = offset;
+      prevTranslate = offset;
+    }
+
+    // 更新按钮状态
+    function updateButtonStates() {
+      const maxPosition = updateMaxPosition();
+      prevBtn.disabled = currentPosition <= 0;
+      nextBtn.disabled = currentPosition >= maxPosition;
+    }
+
+    // 下一个卡片
+    function goToNextSlide() {
+      const maxPosition = updateMaxPosition();
+      if (currentPosition < maxPosition) {
+        currentPosition++;
+        updateSliderPosition();
+        updateButtonStates();
+      }
+    }
+
+    // 上一个卡片
+    function goToPrevSlide() {
+      if (currentPosition > 0) {
+        currentPosition--;
+        updateSliderPosition();
+        updateButtonStates();
+      }
+    }
+
+    // 触摸开始
+    function touchStart(event) {
+      touchStartX = event.touches[0].clientX;
+      startX = event.touches[0].clientX - prevTranslate;
+      isDragging = true;
+
+      // 取消正在进行的动画
+      cancelAnimationFrame(animationID);
+    }
+
+    // 触摸移动
+    function touchMove(event) {
+      if (!isDragging) return;
+      event.preventDefault(); // 防止页面滚动
+
+      touchEndX = event.touches[0].clientX;
+      currentTranslate = event.touches[0].clientX - startX;
+      setSliderPosition();
+    }
+
+    // 触摸结束
+    function touchEnd() {
+      isDragging = false;
+
+      // 计算滑动距离
+      const slideWidth = getSlideWidth();
+      const movedBy = touchEndX - touchStartX;
+
+      // 滑动距离超过50px则切换到下一张/上一张
+      if (movedBy < -50 && currentPosition < updateMaxPosition()) {
+        goToNextSlide();
+      } else if (movedBy > 50 && currentPosition > 0) {
+        goToPrevSlide();
+      } else {
+        // 滑动距离不足，回到原位置
+        updateSliderPosition();
+      }
+    }
+
+    // 设置滑块位置
+    function setSliderPosition() {
+      track.style.transform = `translateX(${currentTranslate}px)`;
+    }
+
+    // 事件监听
+    nextBtn.addEventListener('click', goToNextSlide);
+    prevBtn.addEventListener('click', goToPrevSlide);
+    window.addEventListener('resize', updateSlidesPerView);
+
+    // 触摸事件监听
+    swiperContainer.addEventListener('touchstart', touchStart, { passive: true });
+    swiperContainer.addEventListener('touchmove', touchMove, { passive: false });
+    swiperContainer.addEventListener('touchend', touchEnd);
+
+    // 初始化
+    updateSlidesPerView();
+    updateButtonStates();
+
+    // 变体选择功能 - 新增部分
+    document.querySelectorAll('.pss-variant-option').forEach((select) => {
+      select.addEventListener('change', function () {
+        const productId = this.getAttribute('data-product-id');
+        const selectedOption = this.options[this.selectedIndex];
+        const variantId = selectedOption.value;
+        const price = selectedOption.getAttribute('data-price');
+        const isAvailable = !selectedOption.disabled;
+
+        // 更新价格显示
+        const priceElement = document.querySelector(`.pss-current-price[data-product-id="${productId}"]`);
+        if (priceElement) {
+          priceElement.textContent = price;
+        }
+
+        // 更新加入购物车按钮状态
+        const addToCartBtn = document.querySelector(`.pss-add-to-cart-btn[data-product-id="${productId}"]`);
+        if (addToCartBtn) {
+          addToCartBtn.setAttribute('data-variant-id', variantId);
+          addToCartBtn.disabled = !isAvailable;
+          addToCartBtn.textContent = isAvailable ? 'Add to Cart' : 'Out of Stock';
+        }
+      });
+    });
+
+    // 加入购物车功能
+    document.querySelectorAll('.pss-add-to-cart-btn').forEach((button) => {
+      button.addEventListener('click', async function () {
+        const variantId = this.getAttribute('data-variant-id');
+        if (!variantId) return;
+
+        this.innerHTML = 'Adding...';
+        this.disabled = true;
+
+        try {
+          const response = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: variantId, quantity: 1, sections: 'cart-drawer' }),
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            // 打开并渲染购物车抽屉（与主题全局行为保持一致）
+            const drawerEl = document.getElementById('MinimogCartDrawer');
+            if (drawerEl && typeof drawerEl.renderContents === 'function') {
+              drawerEl.renderContents(data);
+            } else if (window.MinimogEvents && window.MinimogTheme && window.MinimogTheme.pubSubEvents) {
+              window.MinimogEvents.emit(window.MinimogTheme.pubSubEvents.openCartDrawer);
+            } else {
+              // 最后兜底：跳转到购物车页
+              window.location.href = '/cart';
+            }
+
+            this.innerHTML = 'Added!';
+            setTimeout(() => {
+              const productId = this.getAttribute('data-product-id');
+              const variantSelect = document.querySelector(`.pss-variant-option[data-product-id="${productId}"]`);
+              const isAvailable = variantSelect && !variantSelect.options[variantSelect.selectedIndex].disabled;
+
+              this.innerHTML = isAvailable ? 'Add to Cart' : 'Out of Stock';
+              this.disabled = !isAvailable;
+            }, 1500);
+          } else {
+            throw new Error('Failed to add to cart');
+          }
+        } catch (error) {
+          console.error('Error:', error);
+          this.innerHTML = 'Failed';
+          setTimeout(() => {
+            const productId = this.getAttribute('data-product-id');
+            const variantSelect = document.querySelector(`.pss-variant-option[data-product-id="${productId}"]`);
+            const isAvailable = variantSelect && !variantSelect.options[variantSelect.selectedIndex].disabled;
+
+            this.innerHTML = isAvailable ? 'Add to Cart' : 'Out of Stock';
+            this.disabled = !isAvailable;
+          }, 1500);
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "产品卡片轮播",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景颜色",
+      "default": "#F2F1EE"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "上内边距",
+      "max": 100,
+      "min": 0,
+      "step": 1,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "下内边距",
+      "max": 100,
+      "min": 0,
+      "step": 1,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "上内边距(移动端)",
+      "max": 100,
+      "min": 0,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "下内边距(移动端)",
+      "max": 100,
+      "min": 0,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "标题",
+      "default": "Shop Best Hot Seller"
+    },
+    {
+      "type": "text",
+      "id": "section_text",
+      "label": "详细文本",
+      "default": "Our most loved formulas and pet supplements, chosen again and again by pet parents just like you."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product",
+          "info": "Choose a product to display in the slider"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "产品卡片轮播",
+      "category": "自定义开发"
+    }
+  ]
+}
+{% endschema %}

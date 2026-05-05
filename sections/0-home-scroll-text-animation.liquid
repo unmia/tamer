@@ -1,0 +1,133 @@
+<div class="home-scroll-text-animation scroll-trigger animate--slide-in">
+  <div class="hst-container">
+    {% for block in section.blocks %}
+      <div class="hst-item">
+        <img src="{{ block.settings.icon | image_url: width: 300 }} " alt="icon" width="300" height="300">
+        <p>{{ block.settings.text }}</p>
+      </div>
+    {% endfor %}
+    {% for block in section.blocks %}
+      <div class="hst-item">
+        <img src="{{ block.settings.icon | image_url: width: 300 }} " alt="icon" width="300" height="300">
+        <p>{{ block.settings.text }}</p>
+      </div>
+    {% endfor %}
+    {% for block in section.blocks %}
+      <div class="hst-item">
+        <img src="{{ block.settings.icon | image_url: width: 300 }} " alt="icon" width="300" height="300">
+        <p>{{ block.settings.text }}</p>
+      </div>
+    {% endfor %}
+    {% for block in section.blocks %}
+      <div class="hst-item">
+        <img src="{{ block.settings.icon | image_url: width: 300 }} " alt="icon" width="300" height="300">
+        <p>{{ block.settings.text }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .home-scroll-text-animation {
+    display: block;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: {{ section.settings.background_color }};
+    padding-top: {{ section.settings.paddingtop }}px;
+    padding-bottom: {{ section.settings.paddingbottom }}px;
+  }
+  .hst-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    animation: scroll-left 20s linear infinite;
+    width: max-content;
+  }
+  .hst-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  .hst-item img {
+    width: 30px;
+    height: 30px;
+  }
+  .hst-item p {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--main-color);
+  }
+
+  @keyframes scroll-left {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-25%);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "滚动促销文字",
+  "tag": "section",
+  "class": "home-scroll-text",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景颜色"
+    },
+    {
+      "type": "range",
+      "id": "paddingtop",
+      "label": "上内边距",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "paddingbottom",
+      "label": "下内边距",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 10
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "滚动促销文字",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "图标",
+          "info": "图标尺寸：50px * 50px"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "添加图标和文字"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "滚动促销文字",
+      "category": "自定义开发"
+    }
+  ]
+}
+{% endschema %}

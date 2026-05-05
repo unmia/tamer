@@ -1,0 +1,314 @@
+{%- liquid
+  assign title = section.settings.title
+  assign year_label = section.settings.year_label
+  assign make_label = section.settings.make_label
+  assign model_label = section.settings.model_label
+  assign trim_label = section.settings.trim_label
+  assign reset_button_text = section.settings.reset_button_text
+  assign find_button_text = section.settings.find_button_text
+-%}
+
+<section
+  class="search-filter-step-find"
+  id="SearchFilter-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="search-filter-step-find"
+>
+  <div class="search-filter-step-find__container">
+    {% if title %}
+      <h2 class="search-filter-step-find__title">
+        {{ title }}
+        <span class="search-filter-step-find__title-underline"></span>
+      </h2>
+    {% endif %}
+
+    <div class="search-filter-step-find__form">
+      <div class="search-filter-step-find__fields">
+        <div class="search-filter-step-find__field">
+          <label class="search-filter-step-find__label">{{ year_label }}</label>
+          <select class="search-filter-step-find__select">
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+          </select>
+        </div>
+
+        <div class="search-filter-step-find__field">
+          <label class="search-filter-step-find__label">{{ make_label }}</label>
+          <select class="search-filter-step-find__select">
+            <option value="honda">Honda</option>
+            <option value="toyota">Toyota</option>
+            <option value="nissan">Nissan</option>
+            <option value="ford">Ford</option>
+            <option value="chevrolet">Chevrolet</option>
+          </select>
+        </div>
+
+        <div class="search-filter-step-find__field">
+          <label class="search-filter-step-find__label">{{ model_label }}</label>
+          <select class="search-filter-step-find__select">
+            <option value="civic_hatchback">Civic Hatchback</option>
+            <option value="civic_sedan">Civic Sedan</option>
+            <option value="accord">Accord</option>
+            <option value="cr_v">CR-V</option>
+            <option value="hr_v">HR-V</option>
+          </select>
+        </div>
+
+        <div class="search-filter-step-find__field">
+          <label class="search-filter-step-find__label">{{ trim_label }}</label>
+          <select class="search-filter-step-find__select">
+            <option value="sport">Sport</option>
+            <option value="ex">EX</option>
+            <option value="touring">Touring</option>
+            <option value="si">Si</option>
+            <option value="type_r">Type R</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-filter-step-find__buttons">
+        <button type="button" class="search-filter-step-find__button search-filter-step-find__button--reset">
+          {{ reset_button_text }}
+        </button>
+        <button type="button" class="search-filter-step-find__button search-filter-step-find__button--find">
+          {{ find_button_text }}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .search-filter-step-find {
+    width: 100%;
+    padding: 80px 0;
+  }
+
+  .search-filter-step-find__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .search-filter-step-find__title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    position: relative;
+    color: #000;
+    text-transform: uppercase;
+  }
+
+  .search-filter-step-find__title-underline {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 3px;
+    background-color: #ffd276;
+  }
+
+  .search-filter-step-find__form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .search-filter-step-find__fields {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .search-filter-step-find__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .search-filter-step-find__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #000;
+    text-transform: uppercase;
+  }
+
+  .search-filter-step-find__select {
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: #fff;
+    cursor: pointer;
+  }
+
+  .search-filter-step-find__select:focus {
+    outline: none;
+    border-color: #ffd276;
+  }
+
+  .search-filter-step-find__buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .search-filter-step-find__button {
+    padding: 12px 32px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+
+  .search-filter-step-find__button--reset {
+    background-color: #ffd276;
+    color: #000;
+    min-width: 120px;
+  }
+
+  .search-filter-step-find__button--reset:hover {
+    background-color: #ffd276;
+  }
+
+  .search-filter-step-find__button--find {
+    background-color: #ffd276;
+    color: #000;
+    min-width: 160px;
+  }
+
+  .search-filter-step-find__button--find:hover {
+    background-color: #ffd276;
+  }
+
+  @media (max-width: 990px) {
+    .search-filter-step-find__fields {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .search-filter-step-find__title {
+      font-size: 1.5rem;
+    }
+
+    .search-filter-step-find__buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .search-filter-step-find__button {
+      width: 100%;
+      max-width: 240px;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .search-filter-step-find__fields {
+      grid-template-columns: 1fr;
+    }
+
+    .search-filter-step-find__title {
+      font-size: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const resetButton = document.querySelector('.search-filter-step-find__button--reset');
+    const findButton = document.querySelector('.search-filter-step-find__button--find');
+    const selects = document.querySelectorAll('.search-filter-step-find__select');
+
+    if (resetButton) {
+      resetButton.addEventListener('click', function () {
+        selects.forEach((select) => {
+          select.selectedIndex = 0;
+        });
+      });
+    }
+
+    if (findButton) {
+      findButton.addEventListener('click', function () {
+        // 这里可以添加搜索逻辑
+        const year = document.querySelector('.search-filter-step-find__select:nth-child(1)').value;
+        const make = document.querySelector('.search-filter-step-find__select:nth-child(2)').value;
+        const model = document.querySelector('.search-filter-step-find__select:nth-child(3)').value;
+        const trim = document.querySelector('.search-filter-step-find__select:nth-child(4)').value;
+
+        console.log('Search parameters:', { year, make, model, trim });
+        // 这里可以添加跳转或AJAX请求逻辑
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "搜索过滤器 - 应用搜索",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "SEARCH BY APPLICATION"
+    },
+    {
+      "type": "text",
+      "id": "year_label",
+      "label": "年份标签",
+      "default": "SELECT YEAR"
+    },
+    {
+      "type": "text",
+      "id": "make_label",
+      "label": "品牌标签",
+      "default": "SELECT MAKE"
+    },
+    {
+      "type": "text",
+      "id": "model_label",
+      "label": "车型标签",
+      "default": "SELECT MODEL"
+    },
+    {
+      "type": "text",
+      "id": "trim_label",
+      "label": "配置标签",
+      "default": "SELECT TRIM"
+    },
+    {
+      "type": "text",
+      "id": "reset_button_text",
+      "label": "重置按钮文本",
+      "default": "RESET"
+    },
+    {
+      "type": "text",
+      "id": "find_button_text",
+      "label": "查找按钮文本",
+      "default": "FIND"
+    }
+  ],
+  "presets": [
+    {
+      "name": "搜索过滤器 - 应用搜索",
+      "category": "自定义开发"
+    }
+  ]
+}
+{% endschema %}

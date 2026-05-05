@@ -1,0 +1,312 @@
+{%- liquid
+  assign background_image = section.settings.background_image
+  assign header = section.settings.header
+  assign text = section.settings.text
+  assign button1_text = section.settings.button1_text
+  assign button1_link = section.settings.button1_link
+  assign button2_text = section.settings.button2_text
+  assign button2_link = section.settings.button2_link
+  assign button1_style = section.settings.button1_style
+  assign button2_style = section.settings.button2_style
+-%}
+
+<section
+  class="top-banner-header-two-button"
+  id="Banner-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="top-banner-header-two-button"
+>
+  <div class="top-banner-header-two-button__container">
+    {% if background_image %}
+      <div class="top-banner-header-two-button__background">
+        {% if background_image.src %}
+          <img
+            src="{{ background_image | image_url: width:1920, height:1080 }}"
+            alt="{{ background_image.alt | default: '' }}"
+            class="top-banner-header-two-button__image"
+            width="1920"
+            height="1080"
+            loading="lazy"
+          >
+        {% endif %}
+        <div class="top-banner-header-two-button__overlay"></div>
+      </div>
+    {% endif %}
+
+    <div class="top-banner-header-two-button__content">
+      {% if header %}
+        <h2 class="top-banner-header-two-button__header">{{ header }}</h2>
+      {% endif %}
+      {% if text %}
+        <p class="top-banner-header-two-button__text">{{ text }}</p>
+      {% endif %}
+
+      <div class="top-banner-header-two-button__buttons">
+        {% if button1_text and button1_link %}
+          <a
+            href="{{ button1_link }}"
+            class="top-banner-header-two-button__button top-banner-header-two-button__button--{{ button1_style }}"
+          >
+            {{ button1_text }}
+          </a>
+        {% endif %}
+        {% if button2_text and button2_link %}
+          <a
+            href="{{ button2_link }}"
+            class="top-banner-header-two-button__button top-banner-header-two-button__button--{{ button2_style }}"
+          >
+            {{ button2_text }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .top-banner-header-two-button {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .top-banner-header-two-button__container {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .top-banner-header-two-button__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .top-banner-header-two-button__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .top-banner-header-two-button__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .top-banner-header-two-button__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  .top-banner-header-two-button__header {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .top-banner-header-two-button__text {
+    font-size: 1.25rem;
+    margin-bottom: 32px;
+    line-height: 1.5;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .top-banner-header-two-button__buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .top-banner-header-two-button__button {
+    padding: 12px 32px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    min-width: 160px;
+  }
+
+  .top-banner-header-two-button__button--primary {
+    background-color: #ffd276;
+    color: #000;
+    border: 2px solid #ffd276;
+  }
+
+  .top-banner-header-two-button__button--primary:hover {
+    background-color: #ffd276;
+    border-color: #ffd276;
+  }
+
+  .top-banner-header-two-button__button--secondary {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+  }
+
+  .top-banner-header-two-button__button--secondary:hover {
+    background-color: white;
+    color: #000;
+  }
+
+  @media (max-width: 768px) {
+    .top-banner-header-two-button__container {
+      min-height: 400px;
+    }
+
+    .top-banner-header-two-button__header {
+      font-size: 2.5rem;
+    }
+
+    .top-banner-header-two-button__text {
+      font-size: 1.1rem;
+    }
+
+    .top-banner-header-two-button__buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-banner-header-two-button__button {
+      width: 100%;
+      max-width: 240px;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .top-banner-header-two-button__container {
+      min-height: 350px;
+    }
+
+    .top-banner-header-two-button__header {
+      font-size: 2rem;
+    }
+
+    .top-banner-header-two-button__text {
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+  }
+</style>
+
+<script>
+  // 简单的交互增强
+  document.addEventListener('DOMContentLoaded', function () {
+    const buttons = document.querySelectorAll('.top-banner-header-two-button__button');
+    buttons.forEach((button) => {
+      button.addEventListener('click', function (e) {
+        // 这里可以添加点击事件的额外逻辑
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "全宽横幅 - 双按钮",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "背景图片"
+    },
+    {
+      "type": "text",
+      "id": "header",
+      "label": "标题",
+      "default": "ELEVATE YOUR DRIVING EXPERIENCE"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "描述文本",
+      "default": "High quality carbon fiber components & accessories"
+    },
+    {
+      "type": "text",
+      "id": "button1_text",
+      "label": "按钮1文本",
+      "default": "ORDER NOW"
+    },
+    {
+      "type": "url",
+      "id": "button1_link",
+      "label": "按钮1链接"
+    },
+    {
+      "type": "select",
+      "id": "button1_style",
+      "label": "按钮1样式",
+      "options": [
+        {
+          "value": "primary",
+          "label": "主按钮"
+        },
+        {
+          "value": "secondary",
+          "label": "次要按钮"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "text",
+      "id": "button2_text",
+      "label": "按钮2文本",
+      "default": "SHOP BY PART"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "按钮2链接"
+    },
+    {
+      "type": "select",
+      "id": "button2_style",
+      "label": "按钮2样式",
+      "options": [
+        {
+          "value": "primary",
+          "label": "主按钮"
+        },
+        {
+          "value": "secondary",
+          "label": "次要按钮"
+        }
+      ],
+      "default": "secondary"
+    }
+  ],
+  "presets": [
+    {
+      "name": "全宽横幅 - 双按钮",
+      "category": "自定义开发"
+    }
+  ]
+}
+{% endschema %}

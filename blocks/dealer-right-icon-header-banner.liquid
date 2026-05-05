@@ -1,0 +1,220 @@
+{%- liquid
+  assign heading_tag = block.settings.heading_tag | default: 'p'
+  assign font_size = block.settings.font_size | default: '16'
+  assign font_weight = block.settings.font_weight | default: 'normal'
+  assign text_align = block.settings.text_align | default: 'left'
+-%}
+
+<div class="dealer-right-icon-header-banner" {{ block.shopify_attributes }}>
+  <div class="drihb-content">
+    <img
+      src="{{ block.settings.icon | image_url: width: 200, height: 200 }}"
+      width="100"
+      height="100"
+      alt=""
+      load="lazy"
+    >
+    {% case heading_tag %}
+      {% when 'h1' %}<h1 class="drihb-text" style="font-size: {{ font_size }}px; font-weight: {{ font_weight }}; text-align: {{ text_align }};">{{ block.settings.content }}</h1>
+      {% when 'h2' %}<h2 class="drihb-text" style="font-size: {{ font_size }}px; font-weight: {{ font_weight }}; text-align: {{ text_align }};">{{ block.settings.content }}</h2>
+      {% when 'h3' %}<h3 class="drihb-text" style="font-size: {{ font_size }}px; font-weight: {{ font_weight }}; text-align: {{ text_align }};">{{ block.settings.content }}</h3>
+      {% when 'h4' %}<h4 class="drihb-text" style="font-size: {{ font_size }}px; font-weight: {{ font_weight }}; text-align: {{ text_align }};">{{ block.settings.content }}</h4>
+      {% when 'h5' %}<h5 class="drihb-text" style="font-size: {{ font_size }}px; font-weight: {{ font_weight }}; text-align: {{ text_align }};">{{ block.settings.content }}</h5>
+      {% when 'h6' %}<h6 class="drihb-text" style="font-size: {{ font_size }}px; font-weight: {{ font_weight }}; text-align: {{ text_align }};">{{ block.settings.content }}</h6>
+      {% else %}<p class="drihb-text" style="font-size: {{ font_size }}px; font-weight: {{ font_weight }}; text-align: {{ text_align }};">{{ block.settings.content }}</p>
+    {% endcase %}
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% style %}
+  .dealer-right-icon-header-banner {
+    display: block;
+    width: 100%;
+    background: #f0f0f0;
+  }
+
+  .drihb-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+
+  .drihb-content img {
+    display: block;
+    width: 45px;
+    height: 45px;
+    padding: 8px;
+    background: #ffd276;
+    flex-shrink: 0;
+    border-radius: 4px;
+  }
+
+  .drihb-text {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media screen and (max-width: 990px) {
+    .dealer-right-icon-header-banner .drihb-text {
+      font-size: {{ block.settings.font_size_tablet | default: 14 }}px !important;
+    }
+  }
+
+  @media screen and (max-width: 750px) {
+    .dealer-right-icon-header-banner .drihb-text {
+      font-size: {{ block.settings.font_size_mobile | default: 12 }}px !important;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Dealer右边图标标题窄横幅",
+  "settings": [
+    {
+      "id": "icon",
+      "label": "图标",
+      "type": "image_picker"
+    },
+    {
+      "id": "content",
+      "label": "内容",
+      "type": "text"
+    },
+    {
+      "type": "header",
+      "content": "样式设置"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "标题级别",
+      "options": [
+        {
+          "value": "p",
+          "label": "段落"
+        },
+        {
+          "value": "h1",
+          "label": "标题1"
+        },
+        {
+          "value": "h2",
+          "label": "标题2"
+        },
+        {
+          "value": "h3",
+          "label": "标题3"
+        },
+        {
+          "value": "h4",
+          "label": "标题4"
+        },
+        {
+          "value": "h5",
+          "label": "标题5"
+        },
+        {
+          "value": "h6",
+          "label": "标题6"
+        }
+      ],
+      "default": "p"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "字体粗细",
+      "options": [
+        {
+          "value": "normal",
+          "label": "常规"
+        },
+        {
+          "value": "500",
+          "label": "中等"
+        },
+        {
+          "value": "bold",
+          "label": "粗体"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "对齐方式",
+      "options": [
+        {
+          "value": "left",
+          "label": "左对齐"
+        },
+        {
+          "value": "center",
+          "label": "居中"
+        },
+        {
+          "value": "right",
+          "label": "右对齐"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "字号设置（像素）"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "桌面端字号",
+      "min": 10,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "font_size_tablet",
+      "label": "平板端字号",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "移动端字号",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "blocks": [{ "type": "@theme" }],
+  "presets": [
+    {
+      "name": "Dealer右边图标标题窄横幅",
+      "category": "右边",
+      "settings": {
+        "icon": "",
+        "content": "<span>内容</span>",
+        "heading_tag": "p",
+        "font_weight": "normal",
+        "text_align": "left",
+        "font_size": 16,
+        "font_size_tablet": 14,
+        "font_size_mobile": 12
+      }
+    }
+  ]
+}
+{% endschema %}

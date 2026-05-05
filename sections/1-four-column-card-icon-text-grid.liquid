@@ -1,0 +1,264 @@
+{% schema %}
+{
+  "name": "四栏卡片图标文本网格",
+  "tag": "section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "卡片",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "卡片图片"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "卡片标题",
+          "default": "卡片标题"
+        },
+        {
+          "type": "text",
+          "id": "card_description",
+          "label": "卡片描述",
+          "default": "卡片描述内容"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_icon",
+          "label": "卡片图标 (SVG)"
+        },
+        {
+          "type": "url",
+          "id": "card_link",
+          "label": "卡片链接"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "四栏卡片图标文本网格",
+      "category": "自定义开发",
+      "blocks": [
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<div class="four-column-card-grid">
+  {% for block in section.blocks %}
+    <div class="fccg-card" data-url="{{ block.settings.card_link | default: '#' }}">
+      {% if block.settings.card_image %}
+        <div
+          class="fccg-card-image"
+          style="background-image: url('{{ block.settings.card_image | img_url: '1000x1000' }}')"
+        ></div>
+      {% endif %}
+      <div class="fccg-card-content">
+        {% if block.settings.card_icon %}
+          <div class="fccg-card-icon">
+            {{ block.settings.card_icon | file_url | asset_url | img_tag }}
+          </div>
+        {% else %}
+          <div class="fccg-card-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <path d="M24 4L28 16H40L32 24L36 36H24L20 28H8L16 20L8 8H20L24 4Z" fill="currentColor"/>
+            </svg>
+          </div>
+        {% endif %}
+        {% if block.settings.card_title %}
+          <h3 class="fccg-card-title">{{ block.settings.card_title }}</h3>
+        {% endif %}
+        {% if block.settings.card_description %}
+          <p class="fccg-card-description">{{ block.settings.card_description }}</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+{% stylesheet %}
+  .four-column-card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .fccg-card {
+    position: relative;
+    height: 300px;
+    border-radius: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .fccg-card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.3s ease;
+  }
+
+  .fccg-card-content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    color: white;
+    z-index: 2;
+  }
+
+  .fccg-card-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    z-index: -1;
+  }
+
+  .fccg-card-icon {
+    margin: 0;
+    transition: all 0.3s ease;
+  }
+
+  .fccg-card-icon img {
+    width: 48px;
+    height: 48px;
+    fill: currentColor;
+    margin: 0;
+  }
+
+  .fccg-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+  }
+
+  .fccg-card-description {
+    font-size: 14px;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+    margin-bottom: 0;
+    margin-top: 5px;
+  }
+
+  .fccg-card:hover .fccg-card-image {
+    transform: scale(1.05);
+  }
+
+  .fccg-card:hover .fccg-card-content::before {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+
+  .fccg-card:hover .fccg-card-icon,
+  .fccg-card:hover .fccg-card-icon img {
+    transform: translateY(-5px);
+    color: #ffd276;
+    fill: #ffd276;
+  }
+
+  .fccg-card:hover .fccg-card-title,
+  .fccg-card:hover .fccg-card-description {
+    color: #ffd276;
+  }
+
+  @media (max-width: 1024px) {
+    .four-column-card-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .four-column-card-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 0;
+    }
+
+    .fccg-card {
+      height: 250px;
+    }
+
+    .fccg-card-title {
+      font-size: 16px;
+    }
+
+    .fccg-card-description {
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .fccg-card {
+      height: 200px;
+    }
+
+    .fccg-card-content {
+      padding: 0 16px;
+    }
+
+    .fccg-card-icon svg,
+    .fccg-card-icon img {
+      width: 36px;
+      height: 36px;
+    }
+
+    .fccg-card-title {
+      font-size: 14px;
+    }
+
+    .fccg-card-description {
+      font-size: 12px;
+    }
+  }
+{% endstylesheet %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const cards = document.querySelectorAll('.fccg-card');
+
+    cards.forEach((card) => {
+      card.addEventListener('click', function () {
+        const url = this.getAttribute('data-url');
+        if (url && url !== '#') {
+          window.location.href = url;
+        }
+      });
+    });
+  });
+</script>

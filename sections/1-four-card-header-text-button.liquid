@@ -1,0 +1,244 @@
+{%- liquid
+  assign section_id = section.id
+-%}
+
+<div class="four-card-section w-full">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    {% for block in section.blocks %}
+      <div class="card-item">
+        <div class="card-inner relative h-full overflow-hidden">
+          {%- if block.settings.image != blank -%}
+            <div class="card-image absolute inset-0 z-0">
+              {{
+                block.settings.image
+                | image_url: width: 800
+                | image_tag:
+                  class: 'w-full h-full object-cover transition-transform duration-500 hover:scale-105',
+                  alt: block.settings.image.alt
+                | default: block.settings.title
+              }}
+            </div>
+          {%- endif -%}
+          <div class="card-content absolute bottom-0 left-0 right-0 z-10 p-4 bg-gradient-to-t from-black/70 to-transparent">
+            {%- if block.settings.title != blank -%}
+              <h3 class="card-title text-white text-sm font-bold mb-1 uppercase tracking-wider">
+                {{ block.settings.title }}
+              </h3>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+              <p class="card-description text-white text-xs mb-3 max-w-xs">
+                {{ block.settings.description }}
+              </p>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank and block.settings.button_link != blank -%}
+              <a
+                href="{{ block.settings.button_link }}"
+                class="card-button inline-block bg-white text-black px-3 py-1 text-xs font-medium hover:bg-gray-200 transition-colors duration-300"
+              >
+                {{ block.settings.button_label }}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .four-card-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 60px 100px;
+  }
+
+  .four-card-section .grid {
+    display: grid;
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .four-card-section .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 990px) {
+    .four-card-section .grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .card-item {
+    width: 100%;
+  }
+
+  .card-inner {
+    min-height: 300px;
+    position: relative;
+  }
+
+  .card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 32px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  }
+
+  .card-title {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 1px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .card-description {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 18px;
+    margin-top: 8px;
+    max-width: 300px;
+  }
+
+  .card-button {
+    background: #ffd276;
+    color: black;
+    font-size: 18px;
+    padding: 3px 8px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+  }
+
+  .card-button:hover {
+    background: #f0f0f0;
+  }
+
+  @media (max-width: 768px) {
+    .card-inner {
+      min-height: 250px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .card-inner {
+      min-height: 200px;
+    }
+
+    .card-content {
+      padding: 3px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      margin-bottom: 1px;
+    }
+
+    .card-description {
+      font-size: 10px;
+      margin-bottom: 2px;
+    }
+
+    .card-button {
+      font-size: 10px;
+      padding: 2px 6px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "四卡片布局",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "卡片",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "标题"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "描述",
+          "default": "描述文本"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "按钮文字",
+          "default": "按钮"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "按钮链接"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "四卡片布局",
+      "category": "自定义开发",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "title": "PRODUCT SUPPORT",
+            "description": "Get answers for your shade products.",
+            "button_label": "GET SUPPORT",
+            "button_link": "/pages/support"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "CARBON GALLERY",
+            "description": "View customer-submitted photos.",
+            "button_label": "VIEW GALLERY",
+            "button_link": "/pages/gallery"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "TEST FIT PROGRAM",
+            "description": "Submit your fit to get products.",
+            "button_label": "GET STARTED",
+            "button_link": "/pages/test-fit"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "TRADE IN PROGRAM",
+            "description": "Trade in your stock components.",
+            "button_label": "SUBMIT FORM",
+            "button_link": "/pages/trade-in"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

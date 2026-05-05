@@ -1,0 +1,28 @@
+* text=auto
+
+# Shopify 主题文件 - 统一使用 LF
+*.liquid text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+*.sass text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.svg text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+# 二进制文件 - 不要转换换行符
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.otf binary

@@ -1,0 +1,141 @@
+<div class="grid-gallery-full-width-with-text">
+  <h2 class="ggfwwt-header">{{ section.settings.header }}</h2>
+  <div class="ggfwwt-container">
+    {% for block in section.blocks %}
+      <div class="ggfwwt-item">
+        <img
+          src="{{ block.settings.image | image_url: width: 1200, height: 1200 }}"
+          alt="{{ block.settings.text }}"
+          width="1200"
+          height="1200"
+          loading="lazy"
+          class="ggfwwt-image"
+        >
+        <a class="ggfwwt-link" href="{{ block.settings.link }}" target="_blank" rel="noopener noreferrer">
+          {{- block.settings.text -}}
+        </a>
+        <div class="ggfwwt-overlay">&nbsp;</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .grid-gallery-full-width-with-text {
+    display: block;
+    position: relative;
+    width: 100%;
+    padding: 20px;
+  }
+  .ggfwwt-header {
+    text-align: left;
+    font-size: 48px;
+    margin-bottom: 20px;
+  }
+  .ggfwwt-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-content: space-between;
+  }
+  .ggfwwt-item {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .ggfwwt-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ggfwwt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease-in-out;
+  }
+  .ggfwwt-item:hover .ggfwwt-overlay {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+  .ggfwwt-link {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+    z-index: 1;
+    width: 80%;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+  }
+  .ggfwwt-item:hover .ggfwwt-link {
+    color: #ffc979;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "三栏平铺画册",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "全局设置"
+    },
+    {
+      "type": "text",
+      "id": "header",
+      "label": "标题"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_picker",
+      "name": "画册图片",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "图册中间文本"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "链接"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "三栏平铺画册",
+      "category": "自定义开发",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

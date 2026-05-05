@@ -1,0 +1,384 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1_top_banner_header_two_button_mPMiCV": {
+      "type": "1-top-banner-header-two-button",
+      "name": "全宽横幅 - 双按钮",
+      "settings": {
+        "background_image": "shopify://shop_images/home_banner.jpg",
+        "header": "ELEVATE YOUR DRIVING EXPERIENCE",
+        "text": "High quality carbon fiber components & accessories",
+        "button1_text": "ORDER NOW",
+        "button1_link": "shopify://collections/all",
+        "button1_style": "primary",
+        "button2_text": "SHOP BY PART",
+        "button2_link": "shopify://collections/all",
+        "button2_style": "secondary"
+      }
+    },
+    "1_page_two_column_text_image_axW74C": {
+      "type": "1-page-two-column-text-image",
+      "disabled": true,
+      "name": "两列文本图片",
+      "settings": {
+        "background_color": "#ffd276",
+        "title": "Who We Are",
+        "title_align": "center",
+        "title_font_size": 24,
+        "title_font_weight": 700,
+        "text_align": "center",
+        "title_color": "#000000",
+        "text": "<p>We are always excited to see where our products end up and how they are being used. Did you build a show car? A drift car? A time attack car? Is it bagged or static? Want to be featured on Spotlight? Fill out the form on the next page and get started.</p>",
+        "text_font_size": 16,
+        "text_font_weight": 400,
+        "text_color": "#000000",
+        "image": "shopify://shop_images/dealer-hero.jpg",
+        "flex_direction": "row"
+      }
+    },
+    "1_search_filter_step_find_e7qaic": {
+      "type": "1-search-filter-step-find",
+      "name": "搜索过滤器 - 应用搜索",
+      "settings": {
+        "title": "SEARCH BY APPLICATION",
+        "year_label": "SELECT YEAR",
+        "make_label": "SELECT MAKE",
+        "model_label": "SELECT MODEL",
+        "trim_label": "SELECT TRIM",
+        "reset_button_text": "RESET",
+        "find_button_text": "FIND"
+      }
+    },
+    "1_search_by_trend_model_KzHQEP": {
+      "type": "1-search-by-trend-model",
+      "blocks": {
+        "image_4hrgEV": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gridcard01.webp"
+          }
+        },
+        "image_kMA7Tm": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gridcard01.webp"
+          }
+        },
+        "image_NawBR6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gridcard01.webp"
+          }
+        },
+        "image_QxUQNP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gridcard01.webp"
+          }
+        }
+      },
+      "block_order": [
+        "image_4hrgEV",
+        "image_kMA7Tm",
+        "image_NawBR6",
+        "image_QxUQNP"
+      ],
+      "name": "按照车型筛选",
+      "settings": {
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "background_color": "#fff",
+        "title": "Search by Trending Models",
+        "title_color": "#000000",
+        "title_text_align": "center",
+        "title_font_size": 32
+      }
+    },
+    "1_four_card_header_text_button_FX8bth": {
+      "type": "1-four-card-header-text-button",
+      "blocks": {
+        "card_pVPNxL": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/support-thumb.jpg",
+            "title": "PRODUCT SUPPORT",
+            "description": "Get answers for your shade products.",
+            "button_label": "GET SUPPORT",
+            "button_link": "/pages/support"
+          }
+        },
+        "card_XwpNGq": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/gallery-thumb.jpg",
+            "title": "CARBON GALLERY",
+            "description": "View customer-submitted photos.",
+            "button_label": "VIEW GALLERY",
+            "button_link": "/pages/gallery"
+          }
+        },
+        "card_KGqMeW": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/test-thumb.jpg",
+            "title": "TEST FIT PROGRAM",
+            "description": "Submit your fit to get products.",
+            "button_label": "GET STARTED",
+            "button_link": "/pages/test-fit"
+          }
+        },
+        "card_fdTTP4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/trade-thumb.jpg",
+            "title": "TRADE IN PROGRAM",
+            "description": "Trade in your stock components.",
+            "button_label": "SUBMIT FORM",
+            "button_link": "/pages/trade-in"
+          }
+        }
+      },
+      "block_order": [
+        "card_pVPNxL",
+        "card_XwpNGq",
+        "card_KGqMeW",
+        "card_fdTTP4"
+      ],
+      "name": "四卡片布局",
+      "settings": {}
+    },
+    "1_parallax_sroll_bg_text_4AkKCT": {
+      "type": "1-parallax-sroll-bg-text",
+      "blocks": {
+        "header_eCtDcW": {
+          "type": "header",
+          "settings": {
+            "header": "TAMER™ CARBON FIBER PARTS"
+          }
+        },
+        "text_BLitfB": {
+          "type": "text",
+          "settings": {
+            "text": "Tamer™ manufactured using the most advanced technology and materials, with high strength and durability to meet all your needs. Including body kits, front lips, rear diffusers, side skirts, fenders, interiors etc.Let's enjoy the infinite charm of carbon fiber!"
+          }
+        },
+        "button_aFaaDm": {
+          "type": "button",
+          "settings": {
+            "button_text": "View More",
+            "button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "header_eCtDcW",
+        "text_BLitfB",
+        "button_aFaaDm"
+      ],
+      "name": "视差滚动背景文字",
+      "settings": {
+        "background_image": "shopify://shop_images/parrllex.webp",
+        "text_color": "#ffffff",
+        "heading_font_size": 48,
+        "speed": 2
+      }
+    },
+    "1_parallax_sroll_bg_text_rKPEAa": {
+      "type": "1-parallax-sroll-bg-text",
+      "blocks": {
+        "header_NgGprH": {
+          "type": "header",
+          "settings": {
+            "header": "TAMER™ CARBON FIBER PARTS"
+          }
+        },
+        "text_wDLczr": {
+          "type": "text",
+          "settings": {
+            "text": "Tamer™ manufactured using the most advanced technology and materials, with high strength and durability to meet all your needs. Including body kits, front lips, rear diffusers, side skirts, fenders, interiors etc.Let's enjoy the infinite charm of carbon fiber!"
+          }
+        },
+        "button_WdDcCd": {
+          "type": "button",
+          "settings": {
+            "button_text": "View More",
+            "button_url": "shopify://products/spark-front-bumper"
+          }
+        }
+      },
+      "block_order": [
+        "header_NgGprH",
+        "text_wDLczr",
+        "button_WdDcCd"
+      ],
+      "name": "视差滚动背景文字",
+      "settings": {
+        "background_image": "shopify://shop_images/03.webp",
+        "text_color": "#ffffff",
+        "heading_font_size": 36,
+        "speed": 3
+      }
+    },
+    "1_page_two_column_text_image_EnaUif": {
+      "type": "1-page-two-column-text-image",
+      "name": "两列文本图片",
+      "settings": {
+        "background_color": "#ffd276",
+        "title": "SPOTLIGHT SUBMISSIONS",
+        "title_align": "center",
+        "title_font_size": 30,
+        "title_font_weight": 700,
+        "text_align": "left",
+        "title_color": "#ffffff",
+        "text": "<p>We are always excited to see where our products end up and how they are being used. Did you build a show car? A drift car? A time attack car? Is it bagged or static? Want to be featured on Spotlight? Fill out the form on the next page and get started.<br/><br/></p>",
+        "text_font_size": 18,
+        "text_font_weight": 400,
+        "text_color": "#ffffff",
+        "image": "shopify://shop_images/spotlight-hero.jpg",
+        "flex_direction": "row-reverse"
+      }
+    },
+    "1_company_news_BDznzG": {
+      "type": "1-company-news",
+      "blocks": {
+        "news_item_eCYiFb": {
+          "type": "news_item",
+          "settings": {
+            "image": "shopify://shop_images/gr-hero-1.jpg",
+            "title": "Tamer is headed to Texas for TX2K 2026",
+            "description": "The countdown to TX2K is officially on. This weekend, the Seibon Carbon team is heading to the Texas Motorplex to ..."
+          }
+        },
+        "news_item_czUdRG": {
+          "type": "news_item",
+          "settings": {
+            "image": "shopify://shop_images/gr-hero-1.jpg",
+            "title": "Tamer is headed to Texas for TX2K 2026",
+            "description": "The countdown to TX2K is officially on. This weekend, the Seibon Carbon team is heading to the Texas Motorplex to ..."
+          }
+        },
+        "news_item_g6cpj7": {
+          "type": "news_item",
+          "settings": {
+            "image": "shopify://shop_images/gr-hero-1.jpg",
+            "title": "Tamer is headed to Texas for TX2K 2026",
+            "description": "The countdown to TX2K is officially on. This weekend, the Seibon Carbon team is heading to the Texas Motorplex to ..."
+          }
+        }
+      },
+      "block_order": [
+        "news_item_eCYiFb",
+        "news_item_czUdRG",
+        "news_item_g6cpj7"
+      ],
+      "name": "公司新闻",
+      "settings": {}
+    },
+    "1_page_two_column_text_image_8d7VLH": {
+      "type": "1-page-two-column-text-image",
+      "name": "两列文本图片",
+      "settings": {
+        "background_color": "#ffd276",
+        "title": "AUTHORIZED DEALER SEARCH",
+        "title_align": "center",
+        "title_font_size": 24,
+        "title_font_weight": 700,
+        "text_align": "center",
+        "title_color": "#ffffff",
+        "text": "<p>We're making it easy to find the right Seibon Carbon Products for your vehicle. Click below and enter your location to browse the nearest Seibon authorized dealers and distributors available near you.</p>",
+        "text_font_size": 16,
+        "text_font_weight": 400,
+        "text_color": "#ffffff",
+        "image": "shopify://shop_images/dealer-hero.jpg",
+        "flex_direction": "row"
+      }
+    },
+    "1_product_swiper_slider_YrURtH": {
+      "type": "1-product-swiper-slider",
+      "blocks": {
+        "product_DnCtXe": {
+          "type": "product",
+          "settings": {
+            "product": "seibon-carbon-big-name-t-shirt-black"
+          }
+        },
+        "product_LEtCKT": {
+          "type": "product",
+          "settings": {
+            "product": "tamer-big-name-t-shirt-white"
+          }
+        },
+        "product_k7GHzn": {
+          "type": "product",
+          "settings": {
+            "product": "tamer-carbon-fiber-rocking-chair-adult"
+          }
+        },
+        "product_6bFLJh": {
+          "type": "product",
+          "settings": {
+            "product": "seibon-carbon-drift-t-shirt-grey"
+          }
+        },
+        "product_TPCBPJ": {
+          "type": "product",
+          "settings": {
+            "product": "seibon-carbon-drift-t-shirt-grey-1"
+          }
+        },
+        "product_jQQnzN": {
+          "type": "product",
+          "settings": {
+            "product": "tamer-establish-03-full-zip-hoodie-black"
+          }
+        },
+        "product_DLmyy4": {
+          "type": "product",
+          "settings": {
+            "product": "seibon-carbon-establish-03-full-zip-hoodie-grey"
+          }
+        }
+      },
+      "block_order": [
+        "product_DnCtXe",
+        "product_LEtCKT",
+        "product_k7GHzn",
+        "product_6bFLJh",
+        "product_TPCBPJ",
+        "product_jQQnzN",
+        "product_DLmyy4"
+      ],
+      "name": "产品卡片轮播",
+      "settings": {
+        "background_color": "#ffffff",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "section_title": "Popular Accessories",
+        "section_text": ""
+      }
+    }
+  },
+  "order": [
+    "1_top_banner_header_two_button_mPMiCV",
+    "1_page_two_column_text_image_axW74C",
+    "1_search_filter_step_find_e7qaic",
+    "1_search_by_trend_model_KzHQEP",
+    "1_four_card_header_text_button_FX8bth",
+    "1_parallax_sroll_bg_text_4AkKCT",
+    "1_parallax_sroll_bg_text_rKPEAa",
+    "1_page_two_column_text_image_EnaUif",
+    "1_company_news_BDznzG",
+    "1_page_two_column_text_image_8d7VLH",
+    "1_product_swiper_slider_YrURtH"
+  ]
+}

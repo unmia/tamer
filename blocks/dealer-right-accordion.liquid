@@ -1,0 +1,450 @@
+{%- liquid
+  assign title_font_size = block.settings.title_font_size | default: 16
+  assign title_font_weight = block.settings.title_font_weight | default: 'normal'
+  assign title_text_align = block.settings.title_text_align | default: 'left'
+  assign enable_double_column = block.settings.enable_double_column | default: false
+-%}
+
+<div class="dealer-accordion-wrapper" {{ block.shopify_attributes }}>
+  <div
+    class="accordion accordion--{{ block.id }} accordion--plus border-style spacing-style{% if block.settings.inherit_color_scheme == false %} color-{{ block.settings.color_scheme }}{% endif %}{% if block.settings.dividers %} accordion--dividers{% endif %}{% if enable_double_column %} accordion--double-column{% endif %}"
+    id="accordion-container-{{ block.id }}"
+    style="
+      --summary-font-family: var(--font-{{ block.settings.type_preset }}--family);
+      --summary-font-style: var(--font-{{ block.settings.type_preset }}--style);
+      --summary-font-weight: {{ title_font_weight }};
+      --summary-font-size: {{ title_font_size }}px;
+      --summary-font-line-height: var(--summary-font-line-height);
+      --summary-font-case: var(--font-{{ block.settings.type_preset }}--case);
+      --summary-text-align: {{ title_text_align }};
+      {% render 'spacing-style', settings: block.settings %}
+      {% render 'border-override', settings: block.settings %}
+    "
+  >
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .dealer-accordion-wrapper .details {
+    background: #f6f6f6;
+    padding: 10px;
+    margin-bottom: 5px;
+    border: none !important;
+    transition: all 0.3s ease;
+  }
+  
+  .dealer-accordion-wrapper .details__header {
+    padding: 0;
+    cursor: pointer;
+  }
+  
+  .dealer-accordion-wrapper .details-content {
+    padding-left: 20px;
+    padding-top: 10px;
+  }
+  
+  .dealer-accordion-wrapper .details-content li {
+    font-size: calc(var(--summary-font-size) - 2px);
+    line-height: 1.6;
+    color: #555;
+  }
+  
+  .dealer-accordion-wrapper .details-content p {
+    font-size: calc(var(--summary-font-size) - 2px);
+    line-height: 1.6;
+    color: #555;
+  }
+  
+  .dealer-accordion-wrapper {
+    flex: 1;
+    width: 100%;
+  }
+  
+  /* 单列布局（默认） */
+  .dealer-accordion-wrapper .accordion {
+    display: flex ;
+    flex-direction: column ;
+    gap: 8px;
+    transition: all 0.3s ease;
+  }
+  
+  /* 两列布局 */
+  .dealer-accordion-wrapper .accordion--double-column {
+    display: grid ;
+    flex-direction: row ;
+    grid-template-columns: 1fr 1fr ;
+    gap: 12px;
+    column-gap: 20px;
+  }
+  
+  /* 两列布局时手风琴项样式 */
+  .dealer-accordion-wrapper .accordion--double-column accordion-custom {
+    break-inside: avoid;
+  }
+  
+  /* 响应式设计 */
+  @media screen and (max-width: 750px) {
+    .dealer-accordion-wrapper .accordion--double-column {
+      display: flex ;
+      flex-direction: column ;
+      grid-template-columns: none ;
+    }
+  }
+  
+  .dealer-accordion-wrapper .accordion--dividers accordion-custom:not(:first-child) .details {
+    border-block-start: var(--style-border-width) solid var(--color-border);
+  }
+
+  .dealer-accordion-wrapper .accordion--dividers:not([class*='color-'])[style*='--border-width: 0'],
+  .dealer-accordion-wrapper .accordion--dividers:not([class*='color-'])[style*='--border-style: none'] {
+    --show-fallback-borders: 1;
+  }
+
+  .dealer-accordion-wrapper .accordion--dividers accordion-custom:first-child .details {
+    border-block-start: calc(var(--style-border-width) * var(--show-fallback-borders)) solid var(--color-border);
+  }
+
+  .dealer-accordion-wrapper .accordion--dividers accordion-custom:last-child .details {
+    border-block-end: calc(var(--style-border-width) * var(--show-fallback-borders)) solid var(--color-border);
+  }
+
+  .dealer-accordion-wrapper .accordion--dividers .details-content {
+    padding-block-end: var(--padding-sm);
+  }
+
+  .dealer-accordion-wrapper .accordion--caret .icon-plus {
+    display: none;
+  }
+
+  .dealer-accordion-wrapper .accordion--plus .icon-caret,
+  .dealer-accordion-wrapper .accordion--caret .icon-caret {
+    display: none;
+  }
+
+  .dealer-accordion-wrapper .accordion .details__header {
+    font-family: var(--summary-font-family);
+    font-style: var(--summary-font-style);
+    font-weight: var(--summary-font-weight);
+    font-size: var(--summary-font-size);
+    line-height: var(--summary-font-line-height);
+    text-transform: var(--summary-font-case);
+    text-align: var(--summary-text-align);
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .dealer-accordion-wrapper .accordion .details__header .icon-plus {
+    margin-inline-end: 0.75rem;
+    flex-shrink: 0;
+    display: block;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Dealer右边手风琴组件",
+  "tag": null,
+  "class": "accordion",
+  "blocks": [
+    {
+      "type": "_accordion-row"
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "图标类型",
+      "options": [
+        {
+          "value": "caret",
+          "label": "下拉箭头"
+        },
+        {
+          "value": "plus",
+          "label": "加号"
+        }
+      ],
+      "default": "plus"
+    },
+    {
+      "type": "checkbox",
+      "id": "dividers",
+      "label": "显示分隔线",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_double_column",
+      "label": "启用两列布局",
+      "default": false,
+      "info": "开启后手风琴组件将以两列布局展示，移动端自动恢复单列"
+    },
+    {
+      "type": "header",
+      "content": "标题样式"
+    },
+    {
+      "type": "select",
+      "id": "type_preset",
+      "label": "标题层级",
+      "options": [
+        {
+          "value": "",
+          "label": "默认"
+        },
+        {
+          "value": "paragraph",
+          "label": "正文"
+        },
+        {
+          "value": "h1",
+          "label": "标题1"
+        },
+        {
+          "value": "h2",
+          "label": "标题2"
+        },
+        {
+          "value": "h3",
+          "label": "标题3"
+        },
+        {
+          "value": "h4",
+          "label": "标题4"
+        },
+        {
+          "value": "h5",
+          "label": "标题5"
+        },
+        {
+          "value": "h6",
+          "label": "标题6"
+        }
+      ],
+      "default": "h6"
+    },
+    {
+      "type": "select",
+      "id": "title_font_weight",
+      "label": "字体粗细",
+      "options": [
+        {
+          "value": "normal",
+          "label": "常规"
+        },
+        {
+          "value": "500",
+          "label": "中等"
+        },
+        {
+          "value": "bold",
+          "label": "粗体"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "title_text_align",
+      "label": "对齐方式",
+      "options": [
+        {
+          "value": "left",
+          "label": "左对齐"
+        },
+        {
+          "value": "center",
+          "label": "居中"
+        },
+        {
+          "value": "right",
+          "label": "右对齐"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "label": "字号大小",
+      "min": 10,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "配色方案"
+    },
+    {
+      "type": "checkbox",
+      "id": "inherit_color_scheme",
+      "label": "继承配色方案",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "配色方案",
+      "default": "scheme-1",
+      "visible_if": "{{ block.settings.inherit_color_scheme == false }}"
+    },
+    {
+      "type": "header",
+      "content": "边框设置"
+    },
+    {
+      "type": "select",
+      "id": "border",
+      "label": "边框样式",
+      "options": [
+        {
+          "value": "none",
+          "label": "无"
+        },
+        {
+          "value": "solid",
+          "label": "实线"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "边框宽度",
+      "default": 1,
+      "visible_if": "{{ block.settings.border != \"none\" }}"
+    },
+    {
+      "type": "range",
+      "id": "border_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "边框透明度",
+      "default": 100,
+      "visible_if": "{{ block.settings.border != \"none\" }}"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "圆角",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "内边距"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "顶部",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "底部",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "左侧",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "右侧",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dealer右边手风琴组件",
+      "category": "右边",
+      "blocks": {
+        "row-1": {
+          "type": "_accordion-row",
+          "settings": {
+            "open_by_default": true,
+            "heading": "第一项"
+          },
+          "blocks": {
+            "text-1": {
+              "type": "text",
+              "settings": {
+                "text": "<p>这是第一项的内容。</p>",
+                "width": "100%"
+              }
+            }
+          },
+          "block_order": ["text-1"]
+        },
+        "row-2": {
+          "type": "_accordion-row",
+          "settings": {
+            "heading": "第二项"
+          },
+          "blocks": {
+            "text-1": {
+              "type": "text",
+              "settings": {
+                "text": "<p>这是第二项的内容。</p>",
+                "width": "100%"
+              }
+            }
+          },
+          "block_order": ["text-1"]
+        },
+        "row-3": {
+          "type": "_accordion-row",
+          "settings": {
+            "heading": "第三项"
+          },
+          "blocks": {
+            "text-1": {
+              "type": "text",
+              "settings": {
+                "text": "<p>这是第三项的内容。</p>",
+                "width": "100%"
+              }
+            }
+          },
+          "block_order": ["text-1"]
+        }
+      },
+      "block_order": ["row-1", "row-2", "row-3"]
+    }
+  ]
+}
+{% endschema %}

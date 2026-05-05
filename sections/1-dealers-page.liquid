@@ -1,0 +1,229 @@
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div class="section page-width color-{{ section.settings.color_scheme }} dealers-page">
+  <div
+    class="
+      spacing-style
+      layout-panel-flex
+      layout-panel-flex--{{ section.settings.content_direction }}
+      section-content-wrapper
+      {% if section.settings.vertical_on_mobile %}mobile-column{% endif %}
+    "
+    style="
+      {% render 'layout-panel-style', settings: section.settings %}
+      {% render 'spacing-style', settings: section.settings %}
+    "
+  >
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% style %}
+  .dealers-page {
+
+  }
+  .dealers-page .shopify-block {
+    width: 100%;
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Dealer模块",
+  "class": "section-wrapper",
+  "blocks": [
+    { "type": "dealer-group" },
+    { "type": "dealer-left-tag" },
+    { "type": "dealer-right-icon-header-banner" },
+    { "type": "dealer-right-accordion" },
+    { "type": "text" }
+  ],
+  "presets": [
+    {
+      "name": "Dealer模块",
+      "category": "自定义开发",
+      "settings": {}
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "布局设置"
+    },
+    {
+      "type": "select",
+      "id": "content_direction",
+      "label": "排列方向",
+      "options": [
+        {
+          "value": "column",
+          "label": "垂直"
+        },
+        {
+          "value": "row",
+          "label": "水平"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "checkbox",
+      "id": "vertical_on_mobile",
+      "label": "移动端垂直显示",
+      "default": true,
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_alignment",
+      "label": "水平对齐",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "左对齐"
+        },
+        {
+          "value": "center",
+          "label": "居中"
+        },
+        {
+          "value": "flex-end",
+          "label": "右对齐"
+        },
+        {
+          "value": "space-between",
+          "label": "两端对齐"
+        }
+      ],
+      "default": "flex-start",
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "垂直对齐",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "顶部"
+        },
+        {
+          "value": "center",
+          "label": "居中"
+        },
+        {
+          "value": "flex-end",
+          "label": "底部"
+        }
+      ],
+      "default": "flex-start",
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_alignment_flex_direction_column",
+      "label": "水平对齐",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "左对齐"
+        },
+        {
+          "value": "center",
+          "label": "居中"
+        },
+        {
+          "value": "flex-end",
+          "label": "右对齐"
+        }
+      ],
+      "default": "flex-start",
+      "visible_if": "{{ section.settings.content_direction != 'row' }}"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment_flex_direction_column",
+      "label": "垂直对齐",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "顶部"
+        },
+        {
+          "value": "center",
+          "label": "居中"
+        },
+        {
+          "value": "flex-end",
+          "label": "底部"
+        },
+        {
+          "value": "space-between",
+          "label": "两端对齐"
+        }
+      ],
+      "default": "center",
+      "visible_if": "{{ section.settings.content_direction == 'column' }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "区块间距",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "配色方案",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "内边距"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "顶部",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "底部",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "左侧",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "右侧",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}

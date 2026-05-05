@@ -1,0 +1,179 @@
+{% comment %}
+  公司新闻区块
+  遵循 Shopify 主题开发规范
+{% endcomment %}
+
+<div class="company-news">
+  <div class="container">
+    <h2 class="company-news__title">COMPANY NEWS</h2>
+    <div class="company-news__grid">
+      {% for block in section.blocks %}
+        <div class="company-news__item">
+          <div class="company-news__image">
+            {{ block.settings.image | image_url: width: 400, height: 250 | image_tag }}
+          </div>
+          <h3 class="company-news__item-title">{{ block.settings.title }}</h3>
+          <p class="company-news__item-description">{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .company-news {
+    padding: 60px 100px;
+    background-color: #f9f9f9;
+    width: 100%;
+  }
+
+  .container {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .company-news__title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .company-news__title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: #fcac0e;
+  }
+
+  .company-news__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .company-news__item {
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+
+  .company-news__item:hover {
+    transform: translateY(-5px);
+  }
+
+  .company-news__image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+  }
+
+  .company-news__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .company-news__item:hover .company-news__image img {
+    transform: scale(1.05);
+  }
+
+  .company-news__item-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 20px;
+    color: #333333;
+  }
+
+  .company-news__item-description {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 20px 20px;
+    color: #666666;
+  }
+
+  /* 响应式设计 */
+  @media (max-width: 990px) {
+    .company-news {
+      padding: 60px 50px;
+    }
+    .company-news__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .company-news {
+      padding: 60px 30px;
+    }
+    .company-news__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .company-news {
+      padding: 40px 20px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "公司新闻",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [],
+  "blocks": [
+    {
+      "type": "news_item",
+      "name": "新闻项目",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "新闻标题"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "描述",
+          "default": "新闻描述内容"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "公司新闻",
+      "category": "自定义开发",
+      "blocks": [
+        {
+          "type": "news_item"
+        },
+        {
+          "type": "news_item"
+        },
+        {
+          "type": "news_item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

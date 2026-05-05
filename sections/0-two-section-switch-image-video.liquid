@@ -1,0 +1,839 @@
+<!-- HTML结构 -->
+<section class="tssiv-two-column-section-{{ section.id }} {% if section.settings.layout == 'right' %}tssiv-reverse-layout{% endif %}">
+  <div class="tssiv-container page-width">
+    <div class="tssiv-two-column-wrapper">
+      <!-- 左侧栏：图片/视频 -->
+      <div class="tssiv-media-column">
+        {% if section.settings.media_type == 'image' and section.settings.image %}
+          <div class="tssiv-media-content-{{ section.id }} tssiv-image-content">
+            <img
+              src="{{ section.settings.image | image_url: width: 800, height: 600 }}"
+              alt="{{ section.settings.image.alt | default: section.settings.title }}"
+              class="tssiv-responsive-image"
+              width="800"
+              height="600"
+              loading="lazy"
+            >
+          </div>
+        {% elsif section.settings.media_type == 'video_file' and section.settings.video_file %}
+          <div class="tssiv-media-content-{{ section.id }} tssiv-video-content">
+            {% assign video_url = '' %}
+            {% if section.settings.video_file.sources %}
+              {% for source in section.settings.video_file.sources %}
+                {% if source.format == 'mp4' %}
+                  {% assign video_url = source.url %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              {% assign video_url = section.settings.video_file %}
+            {% endif %}
+
+            <video class="tssiv-responsive-video" autoplay muted loop playsinline>
+              <source src="{{ video_url }}" type="video/mp4">
+              您的浏览器不支持视频播放。
+            </video>
+            <!-- 调试信息：视频URL = {{ video_url }} -->
+          </div>
+        {% elsif section.settings.media_type == 'youtube' and section.settings.youtube_url %}
+          <div class="tssiv-media-content-{{ section.id }} tssiv-youtube-content">
+            <div class="tssiv-youtube-wrapper">
+              <iframe
+                src="{{ section.settings.youtube_url | replace: 'watch?v=', 'embed/' }}"
+                frameborder="0"
+                allowfullscreen
+                class="tssiv-youtube-iframe"
+              >
+              </iframe>
+            </div>
+          </div>
+        {% else %}
+          <div class="tssiv-media-placeholder">
+            <p>请选择要显示的媒体内容</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- 右侧栏：标题+文本 -->
+      <div class="tssiv-text-column">
+        <div class="tssiv-text-content">
+          {% if section.settings.title != blank %}
+            <h2 class="tssiv-section-title">{{ section.settings.title }}</h2>
+          {% endif %}
+
+          {% if section.settings.subtitle != blank %}
+            <h3 class="tssiv-section-subtitle">{{ section.settings.subtitle }}</h3>
+          {% endif %}
+          {% if section.settings.description != blank %}
+            <div class="tssiv-section-description">
+              {{ section.settings.description }}
+            </div>
+          {% endif %}
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'text' %}
+                <div class="tssiv-text-block">
+                  {{ block.settings.text }}
+                </div>
+              {% when 'list-text' %}
+                <ol class="tssiv-list-text-block">
+                  <li class="tssiv-li-one tssiv-li">{{ block.settings.text1 }}</li>
+                  <li class="tssiv-li-two tssiv-li">{{ block.settings.text2 }}</li>
+                  <li class="tssiv-li-three tssiv-li">{{ block.settings.text3 }}</li>
+                </ol>
+              {% when 'image' %}
+                <div class="tssiv-image-block">
+                  <img src="{{ block.settings.image |  image_url: width:360  }}" alt="" width="360" height="auto">
+                </div>
+              {% when 'plain-text' %}
+                <div class="tssiv-plain-text">
+                  {{ block.settings.plaintext }}
+                </div>
+              {% when 'list-icon-text' %}
+                <ol class="tssiv-list-icon-text">
+                  <li class="tssiv-icon-text">
+                    <img src="{{ block.settings.icon1 | image_url: width: 100 }}" alt="" width="100" , height="auto">
+                    <p>{{ block.settings.icontitle1 }}</p>
+                    <p>{{ block.settings.icontext1 }}</p>
+                  </li>
+                  <li class="tssiv-icon-text">
+                    <img src="{{ block.settings.icon2 | image_url: width: 100 }}" alt="" width="100" , height="auto">
+                    <p>{{ block.settings.icontitle2 }}</p>
+                    <p>{{ block.settings.icontext2 }}</p>
+                  </li>
+                  <li class="tssiv-icon-text">
+                    <img src="{{ block.settings.icon3 | image_url: width: 100 }}" alt="" width="100" , height="auto">
+                    <p>{{ block.settings.icontitle3 }}</p>
+                    <p>{{ block.settings.icontext3 }}</p>
+                  </li>
+                </ol>
+            {% endcase %}
+          {% endfor %}
+          {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+            <div class="tssiv-section-button">
+              <a href="{{ section.settings.button_url }}" class="tssiv-btn tssiv-btn-primary">
+                {{ section.settings.button_text }}
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CSS样式 -->
+<style>
+  .tssiv-two-column-section-{{ section.id }} {
+    display: block;
+    width: 100%;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.background_color | default: '#ffffff' }};
+  }
+
+  .tssiv-container {
+    margin: 0 auto;
+  }
+
+  .tssiv-two-column-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .tssiv-reverse-layout .tssiv-two-column-wrapper {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tssiv-reverse-layout .tssiv-media-column {
+    order: 2;
+  }
+
+  .tssiv-reverse-layout .tssiv-text-column {
+    order: 1;
+  }
+
+  .tssiv-media-column {
+    position: relative;
+  }
+
+  .tssiv-media-content-{{ section.id }} {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    {% if section.settings.shadow %}
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    {% else %}
+    box-shadow: 0;
+    {% endif %}
+  }
+
+  .tssiv-responsive-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .tssiv-responsive-video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .tssiv-youtube-wrapper {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; /* 16:9 宽高比 */
+  }
+
+  .tssiv-youtube-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tssiv-media-placeholder {
+    width: 100%;
+    height: 300px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #666;
+  }
+
+  .tssiv-text-column {
+    display: flex;
+    align-items: center;
+  }
+
+  .tssiv-text-content {
+    width: 100%;
+  }
+
+  .tssiv-section-title {
+    font-size: 4rem;
+    font-weight: 700;
+    color: {{ section.settings.title_color | default: '#000000' }};
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .tssiv-section-subtitle {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: {{ section.settings.subtitle_color | default: '#000000' }};
+    margin-top: 0;
+    margin-bottom: 15px;
+    line-height: 1.1;
+  }
+
+  .tssiv-section-description {
+    font-size: 2rem;
+    line-height: 1.6;
+    color: {{ section.settings.text_color | default: '#000000' }};
+    margin-bottom: 30px;
+  }
+
+  .tssiv-section-description p {
+    margin-bottom: 15px;
+  }
+
+  .tssiv-section-description p:last-child {
+    margin-bottom: 0;
+  }
+  .tssiv-section-description li {
+    margin: 5px 0;
+  }
+  .tssiv-text-block {
+     background-color: #e0faf2;
+     color: #397f72;
+     border-radius: 16px;
+     font-size: 16px;
+     padding: 16px 30px;
+     font-weight: 500;
+     text-align: center;
+  }
+  .tssiv-text-block p {
+    margin: 0;
+  }
+  .tssiv-list-text-block {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    gap: 20px;
+  }
+   .tssiv-list-text-block li {
+    display: block;
+    position: relative;
+    padding-top: 36px;
+    font-size: 1.8rem;
+    line-height: 1.1;
+   }
+    .tssiv-li::before {
+    background-color: #643FB1;
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    height: 28px;
+    left: 16px;
+    line-height: 27px;
+    position: absolute;
+    text-align: center;
+    top: 2px;
+    width: 30px;
+    left: 0;
+    }
+   .tssiv-li-one::before {
+    content: "1";
+   }
+   .tssiv-li-two::before {
+    content: "2";
+   }
+   .tssiv-li-three::before {
+    content: "3";
+   }
+
+  .tssiv-btn {
+    font-size: 1.4rem;
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.3s ease;
+  }
+
+  .tssiv-btn-primary {
+    background-color: {{ section.settings.button_bg_color | default: '#fec743' }};
+    color: {{ section.settings.button_text_color | default: '#ffffff' }};
+    border-color: {{ section.settings.button_bg_color | default: '#fec743' }};
+  }
+
+  .tssiv-btn-primary:hover {
+    transform: scale(1.05);
+  }
+  .tssiv-image-block {
+    margin-top: 5px;
+    display: block;
+    width: 200px;
+  }
+  .tssiv-image-block img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .tssiv-list-icon-text {
+    display: flex;
+    gap: 40px;
+    padding: 0;
+  }
+  .tssiv-list-icon-text li{
+    list-style-type: none;
+  }
+  .tssiv-list-icon-text img {
+    width: 60px;
+    height: auto;
+    margin-bottom: 10px;
+  }
+  .tssiv-icon-text p {
+    font-size: 2rem;
+    margin: 0;
+  }
+  .tssiv-icon-text p:nth-of-type(2) {
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  /* 响应式设计 */
+  @media (max-width: 768px) {
+    .tssiv-two-column-section-{{ section.id }} {
+    padding: 10px 0;
+  }
+    .tssiv-two-column-wrapper {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .tssiv-reverse-layout .tssiv-media-column,
+    .tssiv-reverse-layout .tssiv-text-column {
+      order: unset;
+    }
+
+    .tssiv-section-title {
+      font-size: 4rem;
+    }
+
+    .tssiv-section-subtitle {
+      font-size: 2.6rem;
+    }
+
+    .tssiv-section-description {
+      font-size: 1rem;
+    }
+
+    .tssiv-two-column-section {
+      padding: 10px 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .tssiv-container {
+      padding: 0 15px;
+    }
+    .tssiv-reverse-layout .tssiv-two-column-wrapper {
+      grid-template-columns: 1fr;
+    }
+
+    .tssiv-section-title {
+      font-size: 3.6rem;
+    }
+    .tssiv-section-description p {
+      font-size: 1.8rem;
+    }
+    .tssiv-section-description li {
+      font-size: 1.8rem;
+    }
+    .tssiv-section-subtitle {
+      font-size: 2.6rem;
+    }
+    .tssiv-section-title {
+      font-size: 3.6rem;
+    }
+    .tssiv-section-description p {
+      font-size: 1.8rem;
+    }
+    .tssiv-section-description li {
+      font-size: 1.8rem;
+    }
+    .tssiv-section-subtitle {
+      font-size: 2.6rem;
+    }
+    .tssiv-section-title {
+      font-size: 3.6rem;
+    }
+    .tssiv-section-description p {
+      font-size: 1.8rem;
+    }
+    .tssiv-section-description li {
+      font-size: 1.8rem;
+    }
+    .tssiv-section-subtitle {
+      font-size: 2.6rem;
+    }
+    .tssiv-section-title {
+      font-size: 3.6rem;
+    }
+    .tssiv-section-description p {
+      font-size: 1.8rem;
+    }
+    .tssiv-section-description li {
+      font-size: 1.8rem;
+    }
+    .tssiv-section-subtitle {
+      font-size: 2.6rem;
+    }
+    .tssiv-section-title {
+      font-size: 3.6rem;
+    }
+    .tssiv-section-description p {
+      font-size: 1.8rem;
+    }
+    .tssiv-section-description li {
+      font-size: 1.8rem;
+    }
+    .tssiv-btn {
+      padding: 10px 25px;
+      font-size: 1.8rem;
+    }
+  }
+</style>
+
+<!-- JavaScript功能 -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // 确保YouTube视频正确加载
+    const youtubeIframes = document.querySelectorAll('.tssiv-youtube-iframe');
+
+    youtubeIframes.forEach(function (iframe) {
+      // 添加加载参数优化
+      let src = iframe.src;
+      if (src.indexOf('?') === -1) {
+        src += '?';
+      } else {
+        src += '&';
+      }
+      src += 'rel=0&modestbranding=1&showinfo=0';
+      iframe.src = src;
+    });
+
+    // 视频自动播放优化
+    const videos = document.querySelectorAll('.tssiv-responsive-video');
+    videos.forEach(function (video) {
+      console.log('找到视频元素:', video);
+      console.log('视频源:', video.querySelector('source')?.src);
+
+      // 确保视频属性设置正确
+      video.muted = true;
+      video.playsInline = true;
+      video.loop = true;
+      video.autoplay = true;
+
+      // 强制设置属性
+      video.setAttribute('muted', 'muted');
+      video.setAttribute('playsinline', 'playsinline');
+      video.setAttribute('loop', 'loop');
+      video.setAttribute('autoplay', 'autoplay');
+
+      // 处理视频加载
+      video.addEventListener('loadeddata', function () {
+        console.log('视频数据加载完成');
+        this.play().catch(function (error) {
+          console.log('自动播放失败:', error);
+        });
+      });
+
+      video.addEventListener('canplay', function () {
+        console.log('视频可以播放');
+        this.play().catch(function (error) {
+          console.log('自动播放失败:', error);
+          // 如果自动播放失败，尝试用户交互后播放
+          document.addEventListener(
+            'click',
+            function () {
+              video.play();
+            },
+            { once: true }
+          );
+        });
+      });
+
+      // 立即尝试播放
+      video.play().catch(function (error) {
+        console.log('立即播放失败:', error);
+      });
+    });
+
+    // 图片懒加载优化
+    const images = document.querySelectorAll('.tssiv-responsive-image');
+    images.forEach(function (img) {
+      img.setAttribute('loading', 'lazy');
+    });
+  });
+</script>
+
+<!-- Shopify Schema配置 -->
+{% schema %}
+{
+  "name": "双栏图片视频切换",
+  "tag": "section",
+  "class": "tssiv-two-column-section",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "width",
+      "label": "容器宽度",
+      "default": 1440,
+      "max": 2000,
+      "min": 1000,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "顶部内边距",
+      "default": 60,
+      "max": 200,
+      "min": 0,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "底部内边距",
+      "default": 60,
+      "max": 200,
+      "min": 0,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "布局方向",
+      "options": [
+        {
+          "value": "left",
+          "label": "文字右图视频左"
+        },
+        {
+          "value": "right",
+          "label": "文字左图视频右"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "shadow",
+      "label": "显示边框阴影",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "媒体内容设置"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "媒体类型",
+      "options": [
+        {
+          "value": "image",
+          "label": "图片"
+        },
+        {
+          "value": "video_file",
+          "label": "视频文件"
+        },
+        {
+          "value": "youtube",
+          "label": "YouTube视频"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "选择图片"
+    },
+    {
+      "type": "video",
+      "id": "video_file",
+      "label": "选择视频文件",
+      "info": "直接从后台上传并选择视频文件"
+    },
+    {
+      "type": "text",
+      "id": "youtube_url",
+      "label": "YouTube视频URL",
+      "info": "粘贴YouTube视频的完整URL，例如：https://www.youtube.com/watch?v=VIDEO_ID"
+    },
+    {
+      "type": "header",
+      "content": "文字内容设置"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "主标题",
+      "default": "Clear and discreet hearing"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "主标题颜色",
+      "default": "#000"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "副标题",
+      "default": "Experience crystal clear sound"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "副标题颜色",
+      "default": "#000"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "描述文字",
+      "default": "<p>Experience crystal clear sound in any environment. Never miss a moment of laughter, immerse yourself in your favorite music and shows, and have effortlessly clear conversations. Our hearing aids are designed for ultimate comfort and are virtually invisible, you'll barely notice you're wearing them.</p>"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "文字颜色",
+      "default": "#000"
+    },
+    {
+      "type": "header",
+      "content": "按钮设置"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "按钮文字",
+      "default": "了解更多"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "按钮链接"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "按钮背景颜色",
+      "default": "#fec743"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "按钮文字颜色",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "绿色文本",
+      "settings": [
+        {
+          "type": "header",
+          "content": "绿色文本设置"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "文本"
+        }
+      ]
+    },
+    {
+      "type": "list-text",
+      "name": "3列文本",
+      "settings": [
+        {
+          "type": "header",
+          "content": "3列文本设置"
+        },
+        {
+          "type": "text",
+          "id": "text1",
+          "label": "文本1"
+        },
+        {
+          "type": "text",
+          "id": "text2",
+          "label": "文本2"
+        },
+        {
+          "type": "text",
+          "id": "text3",
+          "label": "文本3"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "图片",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "底部小图"
+        }
+      ]
+    },
+    {
+      "type": "list-icon-text",
+      "name": "3个电池图标和文案",
+      "settings": [
+        {
+          "type": "header",
+          "content": "3个电池图标和文案的设置"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon1",
+          "label": "图标1"
+        },
+        {
+          "type": "text",
+          "id": "icontitle1",
+          "label": "小标题1"
+        },
+        {
+          "type": "text",
+          "id": "icontext1",
+          "label": "小描述1"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon2",
+          "label": "图标2"
+        },
+        {
+          "type": "text",
+          "id": "icontitle2",
+          "label": "小标题2"
+        },
+        {
+          "type": "text",
+          "id": "icontext2",
+          "label": "小描述2"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon3",
+          "label": "图标3"
+        },
+        {
+          "type": "text",
+          "id": "icontitle3",
+          "label": "小标题3"
+        },
+        {
+          "type": "text",
+          "id": "icontext3",
+          "label": "小描述3"
+        }
+      ]
+    },
+    {
+      "type": "plain-text",
+      "name": "单列纯文本",
+      "settings": [
+        {
+          "type": "header",
+          "content": "单列纯文本设置"
+        },
+        {
+          "type": "richtext",
+          "id": "plaintext",
+          "label": "文本"
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "双栏图片视频切换",
+      "category": "自定义开发"
+    }
+  ]
+}
+{% endschema %}
