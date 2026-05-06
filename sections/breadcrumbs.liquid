@@ -1,0 +1,281 @@
+{% comment %}
+面包屑导航组件
+{% endcomment %}
+
+<style>
+  :root {
+    --breadcrumbs-font-size: {{ section.settings.font_size }}px;
+    --breadcrumbs-text-color: {{ section.settings.text_color }};
+    --breadcrumbs-text-hover-color: {{ section.settings.text_hover_color }};
+    --breadcrumbs-font-weight: {{ section.settings.font_weight }};
+    --breadcrumbs-letter-spacing: {{ section.settings.letter_spacing }}px;
+    --breadcrumbs-background-color: {{ section.settings.background_color }};
+    --breadcrumbs-background-hover-color: {{ section.settings.background_hover_color }};
+    --breadcrumbs-transition: 0.3s ease;
+  }
+
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 1.5rem 0;
+    background-color: var(--breadcrumbs-background-color);
+    border-radius: 4px;
+    margin: 0;
+    list-style: none;
+  }
+
+  .breadcrumbs__item {
+    display: flex;
+    align-items: center;
+  }
+
+  .breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--breadcrumbs-font-size);
+    color: var(--breadcrumbs-text-color);
+    font-weight: var(--breadcrumbs-font-weight);
+    letter-spacing: var(--breadcrumbs-letter-spacing);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: color var(--breadcrumbs-transition), background-color var(--breadcrumbs-transition);
+  }
+
+  .breadcrumbs__link:hover {
+    color: var(--breadcrumbs-text-hover-color);
+    background-color: var(--breadcrumbs-background-hover-color);
+  }
+
+  .breadcrumbs__link--current {
+    color: var(--breadcrumbs-text-color);
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .breadcrumbs__separator {
+    display: inline-flex;
+    align-items: center;
+    color: var(--breadcrumbs-text-color);
+    font-size: var(--breadcrumbs-font-size);
+    padding: 0 0.5rem;
+    opacity: 0.6;
+  }
+
+  .breadcrumbs__home-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 0.5rem;
+  }
+
+  @media screen and (max-width: 768px) {
+    .breadcrumbs {
+      padding: 1rem 0;
+    }
+
+    .breadcrumbs__link {
+      padding: 0.3rem 0.6rem;
+    }
+
+    .breadcrumbs__home-icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .breadcrumbs__link {
+      font-size: calc(var(--breadcrumbs-font-size) * 0.9);
+    }
+  }
+</style>
+
+<nav class="breadcrumbs" role="navigation" aria-label="面包屑导航">
+  {% comment %} 首页链接 {% endcomment %}
+  <li class="breadcrumbs__item">
+    <a href="{{ routes.root_url }}" class="breadcrumbs__link">
+      <svg class="breadcrumbs__home-icon" aria-hidden="true" focusable="false" role="presentation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9,22 9,12 15,12 15,22"/>
+      </svg>
+      {{ 'general.breadcrumbs.home' | t }}
+    </a>
+  </li>
+
+  {% comment %} 集合页 {% endcomment %}
+  {% if template contains 'collection' %}
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__separator">&gt;&gt;</span>
+    </li>
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__link breadcrumbs__link--current">{{ collection.title }}</span>
+    </li>
+  {% endif %}
+
+  {% comment %} 产品页 {% endcomment %}
+  {% if template contains 'product' %}
+    {% if product.collections.first %}
+      <li class="breadcrumbs__item">
+        <span class="breadcrumbs__separator">&gt;&gt;</span>
+      </li>
+      <li class="breadcrumbs__item">
+        <a href="{{ product.collections.first.url }}" class="breadcrumbs__link">{{ product.collections.first.title }}</a>
+      </li>
+    {% endif %}
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__separator">&gt;&gt;</span>
+    </li>
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__link breadcrumbs__link--current">{{ product.title }}</span>
+    </li>
+  {% endif %}
+
+  {% comment %} 页面 {% endcomment %}
+  {% if template contains 'page' %}
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__separator">&gt;&gt;</span>
+    </li>
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__link breadcrumbs__link--current">{{ page.title }}</span>
+    </li>
+  {% endif %}
+
+  {% comment %} 博客页 {% endcomment %}
+  {% if template contains 'blog' %}
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__separator">&gt;&gt;</span>
+    </li>
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__link breadcrumbs__link--current">{{ blog.title }}</span>
+    </li>
+  {% endif %}
+
+  {% comment %} 文章页 {% endcomment %}
+  {% if template contains 'article' %}
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__separator">&gt;&gt;</span>
+    </li>
+    <li class="breadcrumbs__item">
+      <a href="{{ blog.url }}" class="breadcrumbs__link">{{ blog.title }}</a>
+    </li>
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__separator">&gt;&gt;</span>
+    </li>
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__link breadcrumbs__link--current">{{ article.title }}</span>
+    </li>
+  {% endif %}
+
+  {% comment %} 搜索页 {% endcomment %}
+  {% if template contains 'search' %}
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__separator">&gt;&gt;</span>
+    </li>
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__link breadcrumbs__link--current">{{ 'general.search.title' | t }}</span>
+    </li>
+  {% endif %}
+
+  {% comment %} 404页 {% endcomment %}
+  {% if template contains '404' %}
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__separator">&gt;&gt;</span>
+    </li>
+    <li class="breadcrumbs__item">
+      <span class="breadcrumbs__link breadcrumbs__link--current">{{ 'general.404.title' | t }}</span>
+    </li>
+  {% endif %}
+</nav>
+
+{% schema %}
+{
+  "name": "面包屑导航",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "文字设置"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "字号大小",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "文字颜色",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "text_hover_color",
+      "label": "悬停文字颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "字体粗细",
+      "options": [
+        {
+          "value": "400",
+          "label": "正常"
+        },
+        {
+          "value": "500",
+          "label": "中等"
+        },
+        {
+          "value": "600",
+          "label": "半粗"
+        },
+        {
+          "value": "700",
+          "label": "粗体"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "字母间距",
+      "min": 0,
+      "max": 3,
+      "step": 0.5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "背景设置"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "background_hover_color",
+      "label": "悬停背景颜色",
+      "default": "#f5f5f5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "面包屑导航",
+      "category": "自定义开发"
+    }
+  ]
+}
+{% endschema %}

@@ -367,5 +367,16 @@
       "default_title": "Default Title",
       "sticky_add_to_cart": "Quick add to cart bar"
     }
+  },
+  "general": {
+    "breadcrumbs": {
+      "home": "Home"
+    },
+    "search": {
+      "title": "Search results"
+    },
+    "404": {
+      "title": "Page not found"
+    }
   }
 }

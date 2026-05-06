@@ -66,6 +66,7 @@
             "type_font_primary_link": "heading",
             "type_case_primary_link": "uppercase",
             "menu_style": "featured_collections",
+            "link_handle": "products",
             "featured_products_aspect_ratio": "4 / 5",
             "featured_collections_aspect_ratio": "16 / 9",
             "image_border_radius": 0,
