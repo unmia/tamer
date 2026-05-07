@@ -4,22 +4,24 @@
 
 <style>
   :root {
+    --breadcrumbs-background-color: {{ section.settings.background_color }};
     --breadcrumbs-font-size: {{ section.settings.font_size }}px;
     --breadcrumbs-text-color: {{ section.settings.text_color }};
+    --breadcrumbs-menu-text-color: {{ section.settings.menu_text_color }};
     --breadcrumbs-text-hover-color: {{ section.settings.text_hover_color }};
     --breadcrumbs-font-weight: {{ section.settings.font_weight }};
     --breadcrumbs-letter-spacing: {{ section.settings.letter_spacing }}px;
-    --breadcrumbs-background-color: {{ section.settings.background_color }};
-    --breadcrumbs-background-hover-color: {{ section.settings.background_hover_color }};
+    --breadcrumbs-menu-background-color: {{ section.settings.menu_background_color }};
+    --breadcrumbs-menu-background-hover-color: {{ section.settings.menu_background_hover_color }};
     --breadcrumbs-transition: 0.3s ease;
   }
 
   .breadcrumbs {
     display: flex;
+    background-color: var(--breadcrumbs-background-color);
     align-items: center;
     flex-wrap: wrap;
-    padding: 1.5rem 0;
-    background-color: var(--breadcrumbs-background-color);
+    padding: 0.1rem 1rem;
     border-radius: 4px;
     margin: 0;
     list-style: none;
@@ -38,14 +40,14 @@
     font-weight: var(--breadcrumbs-font-weight);
     letter-spacing: var(--breadcrumbs-letter-spacing);
     text-decoration: none;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0.2rem;
     border-radius: 4px;
     transition: color var(--breadcrumbs-transition), background-color var(--breadcrumbs-transition);
   }
 
   .breadcrumbs__link:hover {
-    color: var(--breadcrumbs-text-hover-color);
-    background-color: var(--breadcrumbs-background-hover-color);
+    color: var(--breadcrumbs-menu-text-color);
+    background-color: var(--breadcrumbs-menu-background-hover-color);
   }
 
   .breadcrumbs__link--current {
@@ -59,14 +61,15 @@
     align-items: center;
     color: var(--breadcrumbs-text-color);
     font-size: var(--breadcrumbs-font-size);
-    padding: 0 0.5rem;
+    font-weight: var(--breadcrumbs-font-weight);
+    padding: 0 0.2rem;
     opacity: 0.6;
   }
 
   .breadcrumbs__home-icon {
     width: 16px;
     height: 16px;
-    margin-right: 0.5rem;
+    margin-right: 0.2rem;
   }
 
   @media screen and (max-width: 768px) {
@@ -196,6 +199,16 @@
   "settings": [
     {
       "type": "header",
+      "content": "面包屑导航设置"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "整体背景颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
       "content": "文字设置"
     },
     {
@@ -260,15 +273,21 @@
     },
     {
       "type": "color",
-      "id": "background_color",
-      "label": "背景颜色",
+      "id": "menu_background_color",
+      "label": "按钮背景颜色",
       "default": "#ffffff"
     },
     {
       "type": "color",
-      "id": "background_hover_color",
-      "label": "悬停背景颜色",
+      "id": "menu_background_hover_color",
+      "label": "按钮悬停背景颜色",
       "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "menu_text_color",
+      "label": "按钮文字颜色",
+      "default": "#333333"
     }
   ],
   "presets": [

@@ -161,35 +161,39 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    const parallaxItems = document.querySelectorAll('.parallax-item');
-    const imageContainer = document.querySelector('.parallax-image-container');
-    let ticking = false;
+    const sections = document.querySelectorAll('.parallax-scroll-section');
 
-    function updateParallax() {
-      const scrollY = window.scrollY;
-      const containerRect = imageContainer.getBoundingClientRect();
-      const containerTop = containerRect.top + scrollY;
-      const relativeScroll = scrollY - containerTop;
+    sections.forEach(function (section) {
+      const parallaxItems = section.querySelectorAll('.parallax-item');
+      const imageContainer = section.querySelector('.parallax-image-container');
+      let ticking = false;
 
-      parallaxItems.forEach(function (item) {
-        const speedValue = parseFloat(item.dataset.speed) || 3;
-        const speed = 1 + speedValue / 10;
-        const yPos = relativeScroll * (speed - 1);
-        item.style.transform = 'translateY(' + yPos + 'px)';
-      });
+      function updateParallax() {
+        const scrollY = window.scrollY;
+        const containerRect = imageContainer.getBoundingClientRect();
+        const containerTop = containerRect.top + scrollY;
+        const relativeScroll = scrollY - containerTop;
 
-      ticking = false;
-    }
+        parallaxItems.forEach(function (item) {
+          const speedValue = parseFloat(item.dataset.speed) || 3;
+          const speed = 1 + speedValue / 10;
+          const yPos = relativeScroll * (speed - 1);
+          item.style.transform = 'translateY(' + yPos + 'px)';
+        });
 
-    function requestTick() {
-      if (!ticking) {
-        window.requestAnimationFrame(updateParallax);
-        ticking = true;
+        ticking = false;
       }
-    }
 
-    window.addEventListener('scroll', requestTick);
-    updateParallax();
+      function requestTick() {
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener('scroll', requestTick);
+      updateParallax();
+    });
   });
 </script>
 
